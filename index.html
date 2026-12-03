@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16271f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo/favicon.png">
 <title>Introdução — Barco Cheio (COP 31 · Gestão Costeira)</title>
@@ -337,58 +341,6 @@
   #okBtn:active, #startBtn:active { transform: translateY(1px) scale(.98); }
   #okBtn:focus-visible, #startBtn:focus-visible, .opcao:focus-visible, .papel:focus-visible, #advanceBtn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-  @media (max-width:0px) and (min-width:99999px) {
-    body { padding: 0; align-items: stretch; }
-    #moldura { max-width: none; padding: 4px; border-radius: 0; display: flex; }
-    #introScreen { aspect-ratio: auto; height: calc(100dvh - 8px); min-height: 520px; border-radius: 14px; flex: 1; }
-    :root { --raio-caixa: 22px; --raio-card: 20px; }
-
-    #titleScreen { gap: 14px; }
-    .titleKicker { font-size: 14px; }
-    .titleLine { width: 140px; }
-    .titleMain { font-size: 44px; padding: 0 20px; }
-    .titleMain img { width: 78vw; }
-    .titleSub { font-size: 12px; padding: 0 24px; line-height: 1.5; }
-    #logoSlot { width: 150px; font-size: 11px; border-radius: 16px; }
-
-    #chip { top: 12px; left: 12px; gap: 8px; padding: 4px 16px 4px 4px; font-size: 15px; }
-    #chip img, #chip .emo { width: 36px; height: 36px; }
-
-    #stage { gap: 14px; padding: 56px 16px 16px; justify-content: flex-start; overflow-y: auto; }
-    #stage h2 { font-size: 24px; }
-    #stageSub { font-size: 15px; margin: -4px 0 4px; line-height: 1.4; }
-    #papeis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 420px; }
-    .papel { width: 100%; padding: 12px 8px; gap: 8px; border-radius: 22px; min-height: 140px; }
-    .papel .ico { width: 64px; }
-    .papel .rotulo { font-size: 15px; }
-    .papel .emo { font-size: 40px; }
-
-    #caixaWrap { bottom: 10px; padding: 0 10px; }
-    #caixaWrap.com-retrato { padding-left: 10px; padding-right: 10px; }
-    #caixa { width: 100%; min-height: 150px; }
-    #caixa.narrador { padding: 16px 50px 16px 18px; }
-    #caixa.classe { aspect-ratio: auto; min-height: 200px; background-size: cover; padding: 30px 52px 24px 24px; justify-content: flex-start; }
-    #nome { font-size: 12px; margin-bottom: 6px; }
-    #texto, #caixa.narrador #texto, #caixa.classe #texto { font-size: 16px; line-height: 1.4; }
-    #advanceBtn, #caixa.classe #advanceBtn { width: 44px; height: 44px; font-size: 18px; right: 10px; bottom: 10px; top: auto; }
-    #retrato { left: 4%; bottom: 260px; height: 36%; width: 44%; }
-
-    #escolhas { bottom: 10px; gap: 10px; padding: 0 10px; }
-    #pergunta { width: 100%; padding: 14px 18px; font-size: 17px; margin-bottom: 2px; }
-    .opcao { width: 100%; padding: 14px 18px; min-height: 48px; font-size: 16px; }
-
-    #objetivos { width: calc(100% - 24px); }
-    #objectiveBox { padding: 22px 18px 24px; }
-    #objectiveBox h2 { font-size: 26px; margin-bottom: 16px; }
-    #objectiveGrid { grid-template-columns: 1fr; gap: 10px; }
-    #objectiveGrid p { padding: 12px 14px; font-size: 16px; min-height: 48px; }
-    #perfil { font-size: 17px; }
-    #okBtn, #startBtn { margin-top: 16px; padding: 15px 30px; min-height: 48px; font-size: 14px; }
-  }
-  @media (max-width:700px) and (max-height:620px),(orientation:landscape) and (max-height:430px) {
-    #retrato { display: none; }
-  }
-
   #introScreen.fadeOut { animation: sai .6s ease forwards; }
   @keyframes sai { to { opacity: 0; } }
 
@@ -463,11 +415,6 @@
   #okBtn::before, #startBtn::before { content: "✦ "; } #okBtn::after, #startBtn::after { content: " ✦"; }
   @keyframes pulsa { 0%,100% { box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55); }
                      50% { box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55), 0 0 22px 4px rgba(160,215,205,.7); } }
-  @media (max-width:0px) and (min-width:99999px) {
-    #chip { padding: 4px 18px 4px 4px; gap: 9px; } #chip::before { font-size: 14px; top: -8px; } #chip::after { display: none; }
-    #objectiveBox { padding: 30px 16px 22px; }
-    #objectiveBox::before, #objectiveBox::after { font-size: 22px; } #objectiveGrid .ic { width: 36px; height: 36px; font-size: 18px; }
-  }
   @media (prefers-reduced-motion: reduce) { #chip, #chip::before, #chip::after, #okBtn, #startBtn, #objectiveGrid p { animation: none; } }
 
   .svgi { width: 1em; height: 1em; display: block; flex: none; }
@@ -480,7 +427,6 @@
 #objectiveBox h2::after{content:"";display:block;width:14cqw;height:2.6cqw;margin:.8cqw auto 0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2062%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c28a2a%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012c4-6%208-6%2012%200s8%206%2012%200%208-6%2012%200%208%206%2012%200%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2212%22%20r%3D%220%22/%3E%3C/svg%3E");font-size:0;letter-spacing:0}
 #chip::before,#chip::after{display:none}
 #okBtn::before,#startBtn::before,#okBtn::after,#startBtn::after{content:none}
-@media (max-width:0px) and (min-width:99999px){#objectiveBox::before,#objectiveBox::after{width:26px;height:26px;font-size:0}#objectiveBox h2::after{width:90px;height:20px}}
 
 /* ===== Responsivo: celular, tablet e PC ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -493,14 +439,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
   body{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
   #moldura{width:min(100%,calc((100vh - 8px) * 16 / 9 + 10px));width:min(100%,calc((100dvh - 8px) * 16 / 9 + 10px));padding:3px}
 }
-/* Retrato (celular e tablet em pe): tela cheia, empilhado */
-@media (max-width:0px) and (min-width:99999px){
-  body{padding:0;align-items:stretch}
-  #moldura{width:100%;max-width:none;display:flex}
-}
-@media (max-width:0px) and (min-width:99999px){
-  #moldura{max-width:900px;margin:0 auto;border-radius:0}
-}
 /* Toque: sem hover preso e alvos de toque confortaveis */
 @media (hover:none) and (pointer:coarse){
   .papel:hover,.opcao:hover,button.card:hover:not([disabled]),.btn:hover,#okBtn:hover,#startBtn:hover,#advanceBtn:hover,#objectiveGrid p:hover{transform:none}
@@ -509,15 +447,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
   .opcao:active{background:var(--argila);color:#fff8e8}
   #advanceBtn,#rAdv{min-width:40px;min-height:40px}
   .opcao,.btn,#okBtn,#startBtn{min-height:44px}
-}
-
-@media (max-width:0px) and (min-width:99999px){
-  #stage{justify-content:center;padding:40px 32px;gap:22px}
-  #stage h2{font-size:34px}#stageSub{font-size:19px}
-  #papeis{max-width:640px;gap:18px}
-  .papel{min-height:210px}.papel .ico{width:96px}.papel .rotulo{font-size:19px}
-  #texto,#caixa.narrador #texto,#caixa.classe #texto{font-size:20px}
-  #caixa{max-width:760px;margin:0 auto}
 }
 
 /* ===== Aviso: vire o celular (so aparece em pe, em aparelho de toque) ===== */
@@ -536,29 +465,22 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
 }
 @media (prefers-reduced-motion:reduce){#girar .tel{animation:none;transform:rotate(-90deg)}#girar .seta{animation:none;opacity:1}}
 
-/* ===== Glossario ===== */
-#glosBtn{position:absolute;z-index:30;top:2cqw;display:flex;align-items:center;gap:.6cqw;padding:.55cqw 1.3cqw;border-radius:999px;cursor:pointer;color:var(--tinta);font:700 clamp(9px,1.25cqw,14px) var(--ui);letter-spacing:.04em;background:linear-gradient(135deg,#fffaf0,#f6dcb4);border:2px solid var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 8px 18px -4px rgba(0,0,0,.45);transition:transform .15s}
-#glosBtn:hover{transform:translateY(-2px)}#glosBtn:active{transform:scale(.96)}
-#glosBtn svg{width:1.35em;height:1.35em;flex:none}
-#glosPanel{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:3cqw;background:rgba(12,26,20,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-#glosPanel.aberto{display:flex;animation:glosIn .25s ease both}
-@keyframes glosIn{from{opacity:0}}
-.glosCx{display:flex;flex-direction:column;width:min(100%,78cqw);max-height:100%;color:var(--tinta);border-radius:2cqw;overflow:hidden;background:linear-gradient(160deg,#fffaf0,#f6e1b8);border:3px solid #8a4a26;box-shadow:0 0 0 4px #fbf0d6,0 0 0 6px var(--ouro),0 24px 50px -10px rgba(0,0,0,.65)}
-.glosCx header{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.2cqw 2cqw;border-bottom:2px solid rgba(138,74,38,.25)}
-.glosCx h2{margin:0;font:600 clamp(14px,2.4cqw,26px)/1.1 var(--serif)}
-#glosX{flex:none;width:clamp(26px,3.6cqw,38px);height:clamp(26px,3.6cqw,38px);display:grid;place-items:center;border:none;border-radius:50%;cursor:pointer;color:#fff8e8;font:700 clamp(14px,2cqw,22px)/1 var(--ui);background:var(--argila);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
-#glosLista{margin:0;padding:1.2cqw 2cqw 1.6cqw;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 2.2cqw}
-#glosLista div{padding:.8cqw 1cqw;border-radius:1cqw;background:rgba(255,255,255,.45);border-left:4px solid var(--argila)}
-#glosLista dt{margin:0 0 .2cqw;font:700 clamp(10px,1.5cqw,16px) var(--serif);color:var(--argila-esc)}
-#glosLista dd{margin:0;font:500 clamp(9px,1.3cqw,14px)/1.35 var(--texto)}
-#glosBtn{right:2cqw}
-
 #playBtn{display:flex;align-items:center;gap:1cqw;margin-top:.8cqw;padding:1cqw 3.6cqw 1cqw 3cqw;border:none;border-radius:999px;cursor:pointer;color:#fff8e8;font:700 clamp(12px,2cqw,22px) var(--ui);letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(180deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 12px 26px -6px rgba(0,0,0,.55);animation:playPulso 1.8s ease-in-out infinite;transition:transform .15s}
 #playBtn svg{width:1.2em;height:1.2em;flex:none}
 #playBtn:hover{transform:translateY(-2px) scale(1.04)}#playBtn:active{transform:scale(.97)}
 #playBtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes playPulso{0%,100%{box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 12px 26px -6px rgba(0,0,0,.55),0 0 0 0 rgba(47,127,121,.55)}50%{box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 12px 26px -6px rgba(0,0,0,.55),0 0 0 14px rgba(47,127,121,0)}}
 @media (prefers-reduced-motion:reduce){#playBtn{animation:none}}
+
+/* ===== Celular: tela cheia, sem moldura nem fundo bege ===== */
+@media (hover:none) and (pointer:coarse){
+  html,body{background:#16271f!important;overflow:hidden}
+  body{position:fixed;inset:0;height:auto!important;min-height:0!important;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
+  #moldura{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9))!important;max-width:none!important;
+    padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+  #introScreen{border-radius:0!important}
+}
 </style>
 </head>
 <body>
@@ -600,9 +522,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
       </div>
     </div>
 
-
-<button id="glosBtn" type="button" aria-haspopup="dialog" aria-controls="glosPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Glossário</span></button>
-<div id="glosPanel" role="dialog" aria-modal="true" aria-labelledby="glosTit"><div class="glosCx"><header><h2 id="glosTit">Glossário</h2><button id="glosX" type="button" aria-label="Fechar glossário">&times;</button></header><dl id="glosLista"></dl></div></div>
     <div id="objetivos">
       <div id="objectiveBox">
         <h2 id="objTitulo">Seu objetivo</h2>
@@ -1062,17 +981,18 @@ startBtn.addEventListener('click', function () {
 fila = roteiroInicio();
 seguir();
 
+/* Celular: no primeiro toque, pede tela cheia (Android/Chrome) e trava na horizontal */
 (function(){
-  var TERMOS = [["Área marinha protegida", "Trecho do mar onde a pesca é limitada ou proibida pra o peixe se recuperar. Exige fiscalização."], ["Arrasto", "Pesca com redes pesadas que raspam o fundo do mar e levam também espécies que ninguém queria pegar."], ["Auditoria", "Conferência independente dos números, pra ver se o que foi declarado bate com a realidade."], ["Aval comunitário", "Consentimento dos povos e comunidades do território. Sem ele, a comunidade reage e a proposta vira conflito."], ["Capital", "Dinheiro disponível pra colocar nos projetos. Cada proposta tem um custo em capital."], ["Defeso", "Período em que a pesca é proibida porque o peixe está se reproduzindo. Custa hoje e garante a safra de amanhã."], ["Estoque pesqueiro", "Quantidade de peixe disponível no mar. Se a pesca tira mais do que o estoque repõe, ele cai."], ["Fiscalização", "Controle feito por órgãos públicos pra garantir que as regras sejam cumpridas. Custa caro."], ["Fundo de Emergência", "Reserva do governo: depois de um evento ruim, recupera 1 ponto de um indicador."], ["Indicadores", "Natureza, Economia local, Comunidade e Clima. Se qualquer um chegar a zero, o barco afunda."], ["Licenciamento", "Autorização oficial pra um projeto funcionar. Precisa considerar o impacto ambiental e fechar na lei."], ["Manejo conjunto", "Regras de uso do território decididas junto com quem vive e trabalha nele."], ["Manguezal", "Floresta costeira de água salobra. Protege a costa da ressaca e é berçário de peixes."], ["Offshore", "Instalado no mar, longe da costa. Exemplo: parque eólico offshore."], ["Pesca artesanal", "Pesca em pequena escala, com barcos menores, feita por comunidades locais."], ["Pesca industrial", "Pesca em grande escala, com barcos e redes grandes. Rende muito e emprega pouco."], ["Policentricidade", "Vários centros de decisão, sem que nenhum tenha todo o poder."], ["Rastreabilidade", "Poder mostrar de onde o produto vem. Peixe com origem comprovada vale mais no mercado."], ["Série histórica", "Números de vários anos seguidos, usados pra enxergar tendências, como a queda do estoque."], ["Sobrepesca", "Tirar mais peixe do que o estoque consegue repor. A pesca cai nos anos seguintes."]];
-  var btn=document.getElementById('glosBtn'), pan=document.getElementById('glosPanel'), x=document.getElementById('glosX'), lista=document.getElementById('glosLista');
-  lista.innerHTML = TERMOS.map(function(t){ return '<div><dt>'+t[0]+'</dt><dd>'+t[1]+'</dd></div>'; }).join('');
-  function abrir(){ pan.classList.add('aberto'); x.focus(); }
-  function fechar(){ pan.classList.remove('aberto'); btn.focus(); }
-  btn.addEventListener('click', function(e){ e.stopPropagation(); abrir(); });
-  x.addEventListener('click', function(e){ e.stopPropagation(); fechar(); });
-  pan.addEventListener('click', function(e){ e.stopPropagation(); if(e.target===pan) fechar(); });
-  pan.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key==='Escape') fechar(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && pan.classList.contains('aberto')) fechar(); });
+  if(!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches)) return;
+  function entrar(){
+    var el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(!f || document.fullscreenElement || document.webkitFullscreenElement) return;
+    try{
+      var p = f.call(el, { navigationUI: 'hide' });
+      if(p && p.then) p.then(function(){ try{ screen.orientation.lock('landscape').catch(function(){}); }catch(e){} }).catch(function(){});
+    }catch(e){}
+  }
+  document.addEventListener('click', entrar, { once: true });
 })();
 </script>
 
