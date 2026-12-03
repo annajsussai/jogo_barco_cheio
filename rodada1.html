@@ -162,10 +162,20 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 }
 @media (prefers-reduced-motion:reduce){#girar .tel{animation:none;transform:rotate(-90deg)}#girar .seta{animation:none;opacity:1}}
 
-/* ===== Glossario ===== */
-#glosBtn{position:absolute;z-index:30;top:2cqw;display:flex;align-items:center;gap:.6cqw;padding:.55cqw 1.3cqw;border-radius:999px;cursor:pointer;color:var(--tinta);font:700 clamp(9px,1.25cqw,14px) var(--ui);letter-spacing:.04em;background:linear-gradient(135deg,#fffaf0,#f6dcb4);border:2px solid var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 8px 18px -4px rgba(0,0,0,.45);transition:transform .15s}
+/* ===== Glossario (canto esquerdo, logo abaixo do Capital) ===== */
+#lateral{position:absolute;z-index:30;left:2cqw;top:8.5cqw;display:flex;flex-direction:column;align-items:flex-start;gap:.8cqw;max-width:34cqw}
+#lateral #pool{position:static;left:auto;top:auto}
+#glosBtn{display:inline-flex;align-items:center;gap:.55cqw;max-width:100%;padding:.5cqw 1cqw;border-radius:12px;cursor:pointer;color:var(--tinta);font:700 clamp(9px,1.3cqw,14px) var(--ui);background:rgba(247,239,220,.94);border:2px solid rgba(217,164,65,.8);box-shadow:0 5px 12px -4px rgba(0,0,0,.5);transition:transform .15s,background .25s,box-shadow .25s}
 #glosBtn:hover{transform:translateY(-2px)}#glosBtn:active{transform:scale(.96)}
-#glosBtn svg{width:1.35em;height:1.35em;flex:none}
+#glosBtn svg{width:1.3em;height:1.3em;flex:none;color:var(--argila)}
+#glosBtn .gl-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#glosBtn .gl-mais{flex:none;padding:0 .5cqw;border-radius:8px;background:var(--ouro);color:var(--tinta);font-size:.85em}
+#glosBtn .gl-mais[hidden]{display:none}
+#glosBtn.tem{background:linear-gradient(135deg,#fffaf0,#f6dcb4);border-color:var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 8px 18px -4px rgba(0,0,0,.45);animation:glosPop .35s ease}
+@keyframes glosPop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#glosBtn.tem{animation:none}}
+@media (hover:none) and (pointer:coarse){#glosBtn{min-height:32px}#glosBtn:hover{transform:none}}
+
 #glosPanel{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:3cqw;background:rgba(12,26,20,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #glosPanel.aberto{display:flex;animation:glosIn .25s ease both}
 @keyframes glosIn{from{opacity:0}}
@@ -173,24 +183,30 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 .glosCx header{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.2cqw 2cqw;border-bottom:2px solid rgba(138,74,38,.25)}
 .glosCx h2{margin:0;font:600 clamp(14px,2.4cqw,26px)/1.1 var(--serif)}
 #glosX{flex:none;width:clamp(26px,3.6cqw,38px);height:clamp(26px,3.6cqw,38px);display:grid;place-items:center;border:none;border-radius:50%;cursor:pointer;color:#fff8e8;font:700 clamp(14px,2cqw,22px)/1 var(--ui);background:var(--argila);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
-#glosLista{margin:0;padding:1.2cqw 2cqw 1.6cqw;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 2.2cqw}
-#glosLista div{padding:.8cqw 1cqw;border-radius:1cqw;background:rgba(255,255,255,.45);border-left:4px solid var(--argila)}
+#glosLista{margin:.6cqw .5cqw .8cqw 0;padding:.6cqw 1.5cqw .6cqw 2cqw;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 2.2cqw;align-content:start}
+#glosLista .sec{grid-column:1/-1;margin:0;font:700 clamp(8px,1.05cqw,11px) var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(58,36,23,.6)}
+#glosLista .item{margin:0;padding:.8cqw 1cqw;border-radius:1cqw;background:rgba(255,255,255,.45);border-left:4px solid var(--argila)}
+#glosLista .item.agora{background:rgba(217,164,65,.24);border-left-color:var(--ouro)}
 #glosLista dt{margin:0 0 .2cqw;font:700 clamp(10px,1.5cqw,16px) var(--serif);color:var(--argila-esc)}
 #glosLista dd{margin:0;font:500 clamp(9px,1.3cqw,14px)/1.35 var(--texto)}
-#glosBtn{left:50%;transform:translateX(-50%)}#glosBtn:hover{transform:translateX(-50%) translateY(-2px)}#glosBtn:active{transform:translateX(-50%) scale(.96)}
+/* barra de rolagem no tema: trilho de pergaminho, alça de argila com aro dourado */
+#glosLista::-webkit-scrollbar{width:12px}
+#glosLista::-webkit-scrollbar-track{border-radius:99px;background:rgba(138,74,38,.14);box-shadow:inset 0 0 0 1px rgba(138,74,38,.22)}
+#glosLista::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid #f3dca8;background:linear-gradient(90deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 1px var(--ouro)}
+#glosLista::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#e6b95a,var(--ouro) 55%,#b8862a)}
+@supports not selector(::-webkit-scrollbar){#glosLista{scrollbar-width:thin;scrollbar-color:var(--argila) rgba(138,74,38,.18)}}
 </style>
 </head>
 <body>
 <div id="moldura"><div id="tela">
   <div id="bg"></div><div id="vig"></div>
   <div id="hud"><div id="chip"></div><div id="inds"></div></div>
-  <div id="pool"></div>
+  <div id="lateral"><div id="pool"></div><button id="glosBtn" type="button" aria-haspopup="dialog" aria-controls="glosPanel" aria-label="Abrir glossário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="gl-txt">Glossário</span><span class="gl-mais" hidden></span></button></div>
   <div id="rRet"></div>
   <div id="rWrap"><div id="rCx" class="narrador"><div id="rNome"></div><div id="rTxt" aria-live="polite"></div><button id="rAdv" type="button" aria-label="Avançar texto">&raquo;</button></div></div>
   <img id="logo" src="assets/logo/icone_fundo.png" alt="Barco Cheio">
   
-<button id="glosBtn" type="button" aria-haspopup="dialog" aria-controls="glosPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Glossário</span></button>
-<div id="glosPanel" role="dialog" aria-modal="true" aria-labelledby="glosTit"><div class="glosCx"><header><h2 id="glosTit">Glossário</h2><button id="glosX" type="button" aria-label="Fechar glossário">&times;</button></header><dl id="glosLista"></dl></div></div>
+<div id="glosPanel" role="dialog" aria-modal="true" aria-labelledby="glosTit"><div class="glosCx"><header><h2 id="glosTit">Glossário</h2><button id="glosX" type="button" aria-label="Fechar glossário">&times;</button></header><div id="glosLista"></div></div></div>
 <div id="palco"></div>
 </div></div>
 <script>
@@ -304,7 +320,7 @@ function mudar(ef){
 }
 function pool(){ var p=$('pool'); p.style.display='flex'; p.innerHTML='<span>'+I('coin')+' Capital: '+cap+'</span>'; }
 function fundo(k){ $('bg').style.backgroundImage="url('"+FUNDOS[k]+"')"; }
-function tela(html){ palco.innerHTML=html; Array.prototype.forEach.call(palco.children,function(c){c.classList.add('fade')}); }
+function tela(html){ palco.innerHTML=html; Array.prototype.forEach.call(palco.children,function(c){c.classList.add('fade')}); window.glosTela&&glosTela(); }
 function efs(ef){ return Object.keys(ef).map(function(k){return '<span class="ef '+(ef[k]>0?'mais':'menos')+'">'+I(IND[k].i)+(ef[k]>0?'+':'')+ef[k]+'</span>';}).join(''); }
 
 var CX = {
@@ -318,11 +334,11 @@ var rWrap=$('rWrap'), rCx=$('rCx'), rTxt=$('rTxt'), rNome=$('rNome'), rRet=$('rR
 var dg={ativo:false,digitando:false,timer:null,texto:'',prox:null};
 var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function digitar(t){
-  clearTimeout(dg.timer); dg.texto=t; dg.digitando=true; dg.ativo=true;
+  clearTimeout(dg.timer); dg.texto=t; dg.digitando=true; dg.ativo=true; window.glosFala&&glosFala(t);
   rTxt.innerHTML='<span class="letras"></span><span class="cursor">▌</span>';
   var l=rTxt.querySelector('.letras'), i=0;
-  if(reduz){ l.textContent=t; dg.digitando=false; return; }
-  (function passo(){ if(i<t.length){ i++; l.textContent=t.slice(0,i); dg.timer=setTimeout(passo,18); } else dg.digitando=false; })();
+  if(reduz){ l.textContent=t; dg.digitando=false; window.glosTick&&glosTick(1e9); return; }
+  (function passo(){ if(i<t.length){ i++; l.textContent=t.slice(0,i); window.glosTick&&glosTick(i); dg.timer=setTimeout(passo,18); } else dg.digitando=false; })();
 }
 var RET_ALT = { indigena:['indigena.png','personagem_indigena.png'], onu:['governo.png','governo_onu.png','onu.png'], cientista:['cientista.png','personagem_cientista.png'], privado:['setor_privado.png','personagem_setor_privado.png'] };
 function setRet(im, id){ var l=RET_ALT[id], k=0; im.onerror=function(){ if(++k<l.length) im.src='assets/personagens/'+l[k]; }; im.src='assets/personagens/'+l[0]; }
@@ -347,7 +363,7 @@ function dialogo(steps, cb){
 }
 function avancar(){
   if(!dg.ativo) return;
-  if(dg.digitando){ clearTimeout(dg.timer); var l=rTxt.querySelector('.letras'); if(l) l.textContent=dg.texto; dg.digitando=false; return; }
+  if(dg.digitando){ clearTimeout(dg.timer); var l=rTxt.querySelector('.letras'); if(l) l.textContent=dg.texto; dg.digitando=false; window.glosTick&&glosTick(1e9); return; }
   dg.ativo=false; rWrap.classList.remove('vis'); rRet.classList.remove('vis');
   setTimeout(dg.prox,280);
 }
@@ -515,15 +531,734 @@ abertura();
 
 (function(){
   var TERMOS = [["Área marinha protegida", "Trecho do mar onde a pesca é limitada ou proibida pra o peixe se recuperar. Exige fiscalização."], ["Arrasto", "Pesca com redes pesadas que raspam o fundo do mar e levam também espécies que ninguém queria pegar."], ["Auditoria", "Conferência independente dos números, pra ver se o que foi declarado bate com a realidade."], ["Aval comunitário", "Consentimento dos povos e comunidades do território. Sem ele, a comunidade reage e a proposta vira conflito."], ["Capital", "Dinheiro disponível pra colocar nos projetos. Cada proposta tem um custo em capital."], ["Defeso", "Período em que a pesca é proibida porque o peixe está se reproduzindo. Custa hoje e garante a safra de amanhã."], ["Estoque pesqueiro", "Quantidade de peixe disponível no mar. Se a pesca tira mais do que o estoque repõe, ele cai."], ["Fiscalização", "Controle feito por órgãos públicos pra garantir que as regras sejam cumpridas. Custa caro."], ["Fundo de Emergência", "Reserva do governo: depois de um evento ruim, recupera 1 ponto de um indicador."], ["Indicadores", "Natureza, Economia local, Comunidade e Clima. Se qualquer um chegar a zero, o barco afunda."], ["Licenciamento", "Autorização oficial pra um projeto funcionar. Precisa considerar o impacto ambiental e fechar na lei."], ["Manejo conjunto", "Regras de uso do território decididas junto com quem vive e trabalha nele."], ["Manguezal", "Floresta costeira de água salobra. Protege a costa da ressaca e é berçário de peixes."], ["Offshore", "Instalado no mar, longe da costa. Exemplo: parque eólico offshore."], ["Pesca artesanal", "Pesca em pequena escala, com barcos menores, feita por comunidades locais."], ["Pesca industrial", "Pesca em grande escala, com barcos e redes grandes. Rende muito e emprega pouco."], ["Policentricidade", "Vários centros de decisão, sem que nenhum tenha todo o poder."], ["Rastreabilidade", "Poder mostrar de onde o produto vem. Peixe com origem comprovada vale mais no mercado."], ["Série histórica", "Números de vários anos seguidos, usados pra enxergar tendências, como a queda do estoque."], ["Sobrepesca", "Tirar mais peixe do que o estoque consegue repor. A pesca cai nos anos seguintes."]];
-  var btn=document.getElementById('glosBtn'), pan=document.getElementById('glosPanel'), x=document.getElementById('glosX'), lista=document.getElementById('glosLista');
-  lista.innerHTML = TERMOS.map(function(t){ return '<div><dt>'+t[0]+'</dt><dd>'+t[1]+'</dd></div>'; }).join('');
-  function abrir(){ pan.classList.add('aberto'); x.focus(); }
+  var NESTA = ["Aval comunitário", "Capital", "Fiscalização", "Fundo de Emergência", "Indicadores", "Licenciamento", "Manguezal", "Offshore"];
+  var PAD = {
+    'Área marinha protegida':'áreas? marinhas? protegidas?',
+    'Arrasto':'arrastos?',
+    'Auditoria':'auditorias?(?! da pesca)',
+    'Aval comunitário':'aval(?: comunitário)?',
+    'Capital':'capital',
+    'Defeso':'defesos?',
+    'Estoque pesqueiro':'estoques?(?: pesqueiros?)?',
+    'Fiscalização':'fiscaliza(?:ção|ções)|fiscalizar',
+    'Fundo de Emergência':'fundo de emergência|liberar o fundo|fundo (?:rendeu|vai precisar)',
+    'Indicadores':'indicador(?:es)?',
+    'Licenciamento':'licenciamentos?|licenciar|licença',
+    'Manejo conjunto':'manejo(?: conjunto)?',
+    'Manguezal':'mangue(?:zal|zais)?',
+    'Offshore':'offshore',
+    'Pesca artesanal':'pesca artesanal|pesca pequena|artesana(?:l|is)',
+    'Pesca industrial':'pesca industrial|frota industrial|industriais',
+    'Policentricidade':'policentricidade|policêntric[oa]s?',
+    'Rastreabilidade':'rastreabilidade|origem comprovada|peixe com origem',
+    'Série histórica':'séries? históricas?',
+    'Sobrepesca':'sobrepesc(?:a|ar|ado|ados|ada|adas)'
+  };
+  var DEF = {}, RE = {};
+  TERMOS.forEach(function(t){ DEF[t[0]] = t[1]; });
+  NESTA.forEach(function(n){ RE[n] = new RegExp('(^|[^\\p{L}])(' + PAD[n] + ')(?![\\p{L}])', 'giu'); });
+
+  var $g = function(i){ return document.getElementById(i); };
+  var btn = $g('glosBtn'), pan = $g('glosPanel'), x = $g('glosX'), lista = $g('glosLista');
+  var rotulo = btn.querySelector('.gl-txt'), mais = btn.querySelector('.gl-mais');
+  var agora = [], ms = [];
+
+  // acha, em ordem de aparição, os termos desta rodada dentro de um texto
+  function achar(txt){
+    var tudo = [];
+    NESTA.forEach(function(n){
+      var re = RE[n], m; re.lastIndex = 0;
+      while((m = re.exec(txt))){
+        var ini = m.index + m[1].length;
+        tudo.push({ini:ini, fim:ini + m[2].length, nome:n});
+      }
+    });
+    tudo.sort(function(a,b){ return a.ini - b.ini; });
+    var out = [], ult = -1;
+    tudo.forEach(function(m){ if(m.ini >= ult){ out.push(m); ult = m.fim; } });
+    return out;
+  }
+  function unicos(lista){ var v = []; lista.forEach(function(m){ if(v.indexOf(m.nome) < 0) v.push(m.nome); }); return v; }
+
+  // atualiza o botão: o texto dele vira a palavra que está sendo dita
+  function mostrar(v, modo){
+    if(v.join('|') === agora.join('|')) return;
+    agora = v;
+    if(!v.length){
+      rotulo.textContent = 'Glossário'; mais.hidden = true;
+      btn.classList.remove('tem'); btn.setAttribute('aria-label', 'Abrir glossário');
+      return;
+    }
+    var nome = modo === 'fala' ? v[v.length - 1] : v[0];
+    rotulo.textContent = nome;
+    mais.hidden = v.length < 2; mais.textContent = '+' + (v.length - 1);
+    btn.classList.remove('tem'); void btn.offsetWidth; btn.classList.add('tem');
+    btn.setAttribute('aria-label', 'Glossário: ' + nome);
+  }
+  // chamados pelo diálogo (digitação) e pelas telas
+  window.glosFala = function(t){ ms = achar(t); mostrar([], 'fala'); };
+  window.glosTick = function(n){ mostrar(unicos(ms.filter(function(m){ return m.fim <= n; })), 'fala'); };
+  window.glosTela = function(){ ms = []; mostrar(unicos(achar($g('palco').textContent)), 'tela'); };
+
+  function item(n, dest){ return '<dl class="item' + (dest ? ' agora' : '') + '"><dt>' + n + '</dt><dd>' + DEF[n] + '</dd></dl>'; }
+  function montar(){
+    var h = '';
+    if(agora.length){
+      h += '<p class="sec">Em foco agora</p>' + agora.map(function(n){ return item(n, true); }).join('');
+      var resto = NESTA.filter(function(n){ return agora.indexOf(n) < 0; });
+      if(resto.length) h += '<p class="sec">Outros termos desta rodada</p>' + resto.map(function(n){ return item(n, false); }).join('');
+    } else {
+      h += '<p class="sec">Termos desta rodada</p>' + NESTA.map(function(n){ return item(n, false); }).join('');
+    }
+    lista.innerHTML = h; lista.scrollTop = 0;
+  }
+  function abrir(){ montar(); pan.classList.add('aberto'); x.focus(); }
   function fechar(){ pan.classList.remove('aberto'); btn.focus(); }
   btn.addEventListener('click', function(e){ e.stopPropagation(); abrir(); });
+  btn.addEventListener('keydown', function(e){ e.stopPropagation(); });
   x.addEventListener('click', function(e){ e.stopPropagation(); fechar(); });
-  pan.addEventListener('click', function(e){ e.stopPropagation(); if(e.target===pan) fechar(); });
-  pan.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key==='Escape') fechar(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && pan.classList.contains('aberto')) fechar(); });
+  pan.addEventListener('click', function(e){ e.stopPropagation(); if(e.target === pan) fechar(); });
+  pan.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key === 'Escape') fechar(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pan.classList.contains('aberto')) fechar(); });
+
+  // sincroniza com o que já está na tela (a abertura roda antes deste bloco)
+  if(dg.ativo){ var l = rTxt.querySelector('.letras'); glosFala(dg.texto); glosTick(l ? l.textContent.length : 0); }
+  else glosTela();
+})();
+</script>
+
+<div id="girar" role="alert" aria-live="polite">
+  <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+  <div class="tel" aria-hidden="true"></div>
+  <div><b>Vire o celular</b><small>O jogo funciona com a tela deitada</small></div>
+</div>
+</body>
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/favicon.png">
+<title>Rodada 1 — Barco Cheio (Transição Energética)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Lora:wght@500;600&family=Inter:wght@600;700&display=swap">
+<style>
+:root{--tinta:#3a2417;--areia:#f1e6cf;--argila:#2f7f79;--argila-esc:#1f5c58;--folha:#2f6b4f;--ouro:#d9a441;--ruim:#b23a2a;--bom:#2f6b4f;
+--serif:'Fraunces',Georgia,serif;--texto:'Lora',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:clamp(6px,2vw,28px);overflow:hidden;background:#ebdfc4;font-family:var(--texto);user-select:none;-webkit-font-smoothing:antialiased}
+#moldura{width:100%;max-width:1040px;padding:7px;background:linear-gradient(145deg,#fbf4e3,#e8d9b8);border-radius:20px;box-shadow:0 24px 60px -18px rgba(58,36,23,.45)}
+#tela{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:14px;color:var(--areia);background:#16271f}
+#bg{position:absolute;inset:0;background:center/cover;filter:saturate(.85) brightness(.78);transform:scale(1.04);transition:opacity .6s}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,26,20,0) 40%,rgba(12,26,20,.45) 100%)}
+
+#hud{position:absolute;z-index:5;top:2cqw;left:2cqw;right:2cqw;display:flex;justify-content:space-between;align-items:flex-start;gap:1.5cqw}
+#chip{--cor:var(--argila);position:relative;display:flex;align-items:center;gap:1cqw;padding:.45cqw 2cqw .45cqw .45cqw;border-radius:999px;color:var(--tinta);font-family:var(--serif);font-weight:600;font-size:clamp(11px,1.7cqw,18px);line-height:1.1;background:linear-gradient(135deg,#fffaf0,#f6dcb4);border:2px solid var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 0 0 4.5px color-mix(in srgb,var(--cor) 55%,var(--ouro)),0 8px 18px -4px rgba(0,0,0,.45)}
+#chip img{width:clamp(24px,3.8cqw,40px);height:clamp(24px,3.8cqw,40px);padding:3px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 2.5px var(--ouro),0 0 0 5px color-mix(in srgb,var(--cor) 60%,#fff)}
+#chip small{display:block;font:700 .52em var(--ui);letter-spacing:.24em;color:var(--cor)}#chip b{font-style:italic;font-weight:600}
+#inds{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw 1cqw}
+.ind{position:relative;min-width:15cqw;padding:.5cqw 1cqw;border-radius:12px;background:rgba(247,239,220,.94);color:var(--tinta);border:2px solid rgba(217,164,65,.8);box-shadow:0 5px 12px -4px rgba(0,0,0,.5);font:700 clamp(8px,1.15cqw,12px) var(--ui)}
+.ind .barra{height:.8cqw;min-height:5px;margin-top:.3cqw;border-radius:9px;background:rgba(58,36,23,.18);overflow:hidden}
+.ind .barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#7bb38f,var(--folha));transition:width .8s ease}
+.ind.baixo .barra i{background:linear-gradient(90deg,#e58a6a,var(--ruim))}
+.ind.baixo{animation:alerta 1s ease-in-out infinite}@keyframes alerta{50%{border-color:var(--ruim)}}
+.ind .d{position:absolute;right:.8cqw;top:-1.2cqw;padding:0 .6cqw;border-radius:8px;color:#fff;font-size:1.3em;animation:sobe 1.8s ease forwards}
+.d.mais{background:var(--bom)}.d.menos{background:var(--ruim)}@keyframes sobe{0%{opacity:0;transform:translateY(8px)}15%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+#pool{position:absolute;z-index:5;left:2cqw;top:8.5cqw;display:none;gap:.8cqw;padding:.5cqw 1cqw;border-radius:999px;background:rgba(16,32,24,.78);border:1px solid rgba(217,164,65,.7);font:700 clamp(9px,1.3cqw,14px) var(--ui)}
+#pool span{white-space:nowrap}
+
+#palco{position:absolute;z-index:4;inset:9cqw 3cqw 2.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;overflow-y:auto}
+.fade{animation:ap .5s ease both}@keyframes ap{from{opacity:0;transform:translateY(12px)}}
+.titulo{margin:0;font:600 clamp(16px,3cqw,32px)/1.15 var(--serif);text-align:center;color:#fbf3e1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.sub{margin:0;font-style:italic;font-size:clamp(11px,1.7cqw,18px);text-align:center;color:rgba(251,243,225,.92);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.perg{position:relative;width:min(92%,700px);padding:2cqw 4.5cqw 2cqw 3cqw;color:var(--tinta);font-size:clamp(12px,1.9cqw,20px);line-height:1.4;border-radius:22px;cursor:pointer;background:linear-gradient(160deg,#fdeccb,#f6d9a8);border:3px solid #8a4a26;box-shadow:0 0 0 4px #fbf0d6,0 0 0 6px var(--ouro),0 20px 40px -10px rgba(0,0,0,.6)}
+.perg .quem{font-style:normal;font-weight:700;font-family:var(--ui);font-size:.82em}
+.perg .sep{display:block;height:.9cqw}
+.perg em{font-style:italic}
+.btn{padding:1.2cqw 3.2cqw;border:none;border-radius:999px;cursor:pointer;color:#fff8e8;font:700 clamp(10px,1.4cqw,15px) var(--ui);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 10px 22px -6px rgba(0,0,0,.55);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.45;pointer-events:none}.btn.leve{background:rgba(247,239,220,.92);color:var(--tinta);box-shadow:0 0 0 2px var(--ouro) inset,0 8px 18px -6px rgba(0,0,0,.5)}
+.cards{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap;width:100%}
+.card{width:clamp(110px,21cqw,215px);padding:1.2cqw 1.1cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;text-align:center;color:var(--tinta);border-radius:20px;cursor:pointer;font-family:var(--texto);background:linear-gradient(160deg,#fffaf0,#f6e1b8);border:2.5px solid rgba(138,74,38,.45);box-shadow:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s,opacity .4s}
+button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-shadow:0 0 0 3px var(--ouro),0 18px 30px -8px rgba(0,0,0,.6)}
+.card[disabled]{opacity:.45;cursor:not-allowed}.card.cheio{box-shadow:0 0 0 3px var(--cor),0 0 24px var(--cor)}.card.espera{opacity:.45;filter:grayscale(.6)}
+.card img{width:34%;aspect-ratio:1;object-fit:contain}.card .em{display:block;font-size:clamp(22px,4cqw,42px);line-height:1}
+.card h3{margin:0;font:600 clamp(11px,1.7cqw,18px)/1.15 var(--serif)}.card p{margin:0;font-size:clamp(9px,1.25cqw,13px);line-height:1.3}
+.efs{display:flex;flex-wrap:wrap;gap:.4cqw;justify-content:center}
+.ef{padding:.1cqw .7cqw;border-radius:9px;color:#fff;font:700 clamp(8px,1.1cqw,12px) var(--ui)}.ef.mais{background:var(--bom)}.ef.menos{background:var(--ruim)}.ef.n{background:#7a5a3c}
+.voto{position:absolute;top:-1.2cqw;right:-.8cqw;width:clamp(20px,3.2cqw,34px);height:clamp(20px,3.2cqw,34px);display:grid;place-items:center;border-radius:50%;color:#fff;font-size:clamp(12px,1.9cqw,20px);box-shadow:0 0 0 2px #fff8e8,0 3px 6px rgba(0,0,0,.4)}.voto.sim{background:var(--bom)}.voto.nao{background:var(--ruim)}
+.fala{font-style:italic;color:var(--tinta)}
+.estrelas{display:flex;gap:1cqw;justify-content:center;color:var(--ouro);font-size:clamp(24px,5cqw,52px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}.estrelas .vazia{opacity:.3}
+@media (max-width:0px) and (min-width:99999px){body{padding:0;align-items:stretch}#moldura{max-width:none;border-radius:0;display:flex;padding:4px}#tela{aspect-ratio:auto;height:calc(100dvh - 8px);min-height:560px;border-radius:12px;flex:1}
+#hud{flex-direction:column;top:10px;left:10px;right:10px}#chip{font-size:14px}#chip img{width:34px;height:34px}#inds{width:100%;gap:5px}.ind{min-width:0;font-size:11px;padding:4px 8px}.ind .barra{height:6px}
+#pool{left:10px;top:150px;font-size:12px}#palco{inset:190px 10px 10px;justify-content:flex-start}.titulo{font-size:20px}.sub{font-size:14px}.perg{padding:18px 20px;font-size:16px}.card{width:46%;padding:10px;gap:5px}.card h3{font-size:15px}.card p{font-size:12px}.ef{font-size:11px}.btn{padding:14px 26px;font-size:13px;min-height:46px}}
+
+.svgi{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.ind .svgi{width:1.15em;height:1.15em;margin-right:.2em}
+.ef .svgi{width:1.1em;height:1.1em;margin-right:.15em}
+.card .em .svgi{width:1em;height:1em;vertical-align:top}
+.card .tipo{color:var(--cor,var(--argila))}
+.tag{display:inline-flex;align-items:center;gap:.35em;padding:.15cqw .9cqw;border-radius:9px;background:var(--ouro);color:var(--tinta);font:700 clamp(8px,1.1cqw,12px) var(--ui)}
+.card.fit{border-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro),0 12px 24px -8px rgba(0,0,0,.55)}
+.btn .svgi{margin-right:.5em}
+
+.dlg{display:flex;flex-direction:column;gap:1.4cqw;width:min(94%,780px)}
+.fl{display:flex;align-items:flex-end;gap:2cqw}.fl.dir{flex-direction:row-reverse}
+.ret{flex:none;height:15cqw;max-width:14cqw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.bal{position:relative;flex:1;padding:1.5cqw 2.2cqw;border-radius:22px;color:var(--tinta);text-align:left;font-size:clamp(11px,1.75cqw,19px);line-height:1.4;cursor:pointer;background:linear-gradient(160deg,#fdeccb,#f6d9a8);border:3px solid #8a4a26;box-shadow:0 0 0 3px #fbf0d6,0 0 0 5px var(--ouro),0 14px 28px -8px rgba(0,0,0,.6)}
+.bal::after{content:"";position:absolute;bottom:2.4cqw;left:-1.1cqw;width:1.6cqw;height:1.6cqw;background:#f6d9a8;border-left:3px solid #8a4a26;border-bottom:3px solid #8a4a26;transform:rotate(45deg)}
+.fl.dir .bal::after{left:auto;right:-1.1cqw;border:0;border-right:3px solid #8a4a26;border-top:3px solid #8a4a26}
+.bal .nm{display:block;margin-bottom:.3em;font:700 .75em var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cor)}
+.perg.narr{padding:1.1cqw 3cqw;font-size:clamp(11px,1.6cqw,17px)}
+#logo{position:absolute;z-index:5;right:2cqw;bottom:2cqw;width:6.5cqw;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+@media (max-width:0px) and (min-width:99999px){.ret{height:84px;max-width:80px}.bal{padding:12px 14px;font-size:14px}#logo{width:48px}}
+
+:root{--raio-caixa:clamp(18px,3.4cqw,34px);--dlg-pad-top:13%;--dlg-pad-right:10%;--dlg-pad-bottom:15%;--dlg-pad-left:9%}
+#rWrap{position:absolute;left:0;right:0;bottom:3.5%;z-index:6;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#rWrap.vis{opacity:1;pointer-events:auto}
+#rWrap.comret{padding-left:24%;padding-right:2%}
+#rCx{position:relative;width:min(94%,740px);min-height:clamp(88px,24%,170px);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+#rCx.narrador{padding:2cqw 6cqw 2cqw 3cqw;background:rgba(16,32,24,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(241,230,207,.28);border-radius:var(--raio-caixa);box-shadow:0 14px 34px -8px rgba(0,0,0,.55);text-align:center;align-items:center}
+#rCx.classe{aspect-ratio:3/1;background-size:100% 100%;background-repeat:no-repeat;background-position:center;padding:var(--dlg-pad-top) var(--dlg-pad-right) var(--dlg-pad-bottom) var(--dlg-pad-left);background-color:rgba(247,239,220,.96);border:3px solid color-mix(in srgb,var(--cor) 70%,#3a2417);border-radius:var(--raio-caixa);overflow:hidden;box-shadow:0 12px 26px -8px rgba(0,0,0,.55)}
+#rRet{position:absolute;left:1.5%;bottom:0;height:68%;width:24%;z-index:6;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
+#rRet.vis{opacity:1;transform:none}
+#rRet img{max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#rNome{display:none;font:700 clamp(8px,1.15cqw,12px) var(--ui);letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:var(--cor);margin-bottom:.5cqw}
+#rCx.classe #rNome{display:block}#rNome .cargo{color:rgba(58,36,23,.62);font-weight:600;letter-spacing:.1em}
+#rTxt{font-size:clamp(13px,2cqw,21px);line-height:1.38;color:var(--areia);text-wrap:pretty}
+#rCx.narrador #rTxt{font-style:italic}
+#rCx.classe #rTxt{text-align:left;color:var(--tinta);font-weight:500;font-size:clamp(12px,1.9cqw,20px);line-height:1.34}
+#rTxt .cursor{display:inline-block;width:.5ch;margin-left:2px;color:var(--argila);animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#rAdv{position:absolute;right:2.4cqw;bottom:1.6cqw;width:clamp(22px,3.2cqw,32px);height:clamp(22px,3.2cqw,32px);padding:0;border-radius:50%;border:none;background:var(--argila);color:#fff8e8;font:700 clamp(11px,1.6cqw,16px) var(--ui);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#rCx.classe #rAdv{right:3.4%;bottom:auto;top:44%}
+@media (max-width:0px) and (min-width:99999px){#rWrap{bottom:10px;padding:0 10px!important}#rCx{width:100%}#rCx.classe{aspect-ratio:auto;min-height:200px;background-size:cover;padding:30px 52px 24px 24px;justify-content:flex-start}#rTxt,#rCx.classe #rTxt{font-size:16px}#rRet{left:4%;bottom:260px;height:36%;width:44%}#rAdv,#rCx.classe #rAdv{width:44px;height:44px;right:10px;bottom:10px;top:auto}}
+
+/* ===== Responsivo: celular, tablet e PC ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(6px,2vw,28px),env(safe-area-inset-right));padding-top:max(clamp(6px,2vw,28px),env(safe-area-inset-top));padding-bottom:max(clamp(6px,2vw,28px),env(safe-area-inset-bottom));touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+/* Paisagem: o quadro 16:9 sempre cabe inteiro na altura da tela */
+@media all{
+  #moldura{width:min(100%,1040px,calc((100vh - 24px) * 16 / 9 + 14px));width:min(100%,1040px,calc((100dvh - 24px) * 16 / 9 + 14px));max-width:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  body{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  #moldura{width:min(100%,calc((100vh - 8px) * 16 / 9 + 10px));width:min(100%,calc((100dvh - 8px) * 16 / 9 + 10px));padding:3px}
+}
+/* Retrato (celular e tablet em pe): tela cheia, empilhado */
+@media (max-width:0px) and (min-width:99999px){
+  body{padding:0;align-items:stretch}
+  #moldura{width:100%;max-width:none;display:flex}
+}
+@media (max-width:0px) and (min-width:99999px){
+  #moldura{max-width:900px;margin:0 auto;border-radius:0}
+}
+/* Toque: sem hover preso e alvos de toque confortaveis */
+@media (hover:none) and (pointer:coarse){
+  .papel:hover,.opcao:hover,button.card:hover:not([disabled]),.btn:hover,#okBtn:hover,#startBtn:hover,#advanceBtn:hover,#objectiveGrid p:hover{transform:none}
+  .papel:hover{border-color:rgba(58,36,23,.16);background:rgba(247,239,220,.93);box-shadow:0 10px 24px -6px rgba(0,0,0,.5)}
+  .opcao:hover{background:rgba(247,239,220,.96);color:var(--tinta);border-left-color:var(--argila)}
+  .opcao:active{background:var(--argila);color:#fff8e8}
+  #advanceBtn,#rAdv{min-width:40px;min-height:40px}
+  .opcao,.btn,#okBtn,#startBtn{min-height:44px}
+}
+
+
+/* ===== Padronização: tudo no estilo da tela "Energia limpa não é tão limpa assim" ===== */
+:root{--papel:linear-gradient(160deg,#fffaf0,#f6e1b8);--borda:2.5px solid rgba(138,74,38,.45);--sombra:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55)}
+#vig{background:linear-gradient(180deg,rgba(12,26,20,.4),rgba(12,26,20,0) 30%,rgba(12,26,20,0) 60%,rgba(12,26,20,.35))}
+.titulo{text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.perg,#rCx.narrador{background:var(--papel);border:var(--borda);box-shadow:var(--sombra);color:var(--tinta);border-radius:20px}
+.perg{padding:1.6cqw 3.5cqw 1.6cqw 3cqw;text-align:center}
+#rCx.narrador{background-color:#f6e1b8!important;background-image:var(--papel)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#rCx.narrador #rTxt{color:var(--tinta)}
+#pool{background:rgba(247,239,220,.94);color:var(--tinta);border:2px solid rgba(217,164,65,.8);border-radius:12px;box-shadow:0 5px 12px -4px rgba(0,0,0,.5)}
+.ind.baixo{animation:none;border-color:var(--ruim)}
+.cards{align-items:stretch}
+.card{position:relative}
+.card .em{color:var(--argila)}
+.card .efs{margin-top:auto}
+button.card:hover:not([disabled]){transform:translateY(-5px)}
+.card.cheio{box-shadow:0 0 0 3px var(--cor),0 12px 24px -8px rgba(0,0,0,.55)}
+
+/* ===== Aviso: vire o celular (so aparece em pe, em aparelho de toque) ===== */
+#girar{display:none;position:fixed;inset:0;z-index:99999;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#2f7f79 0%,#16271f 75%);color:#f1e6cf;font-family:'Fraunces',Georgia,serif;-webkit-user-select:none;user-select:none}
+#girar .tel{position:relative;width:64px;height:112px;border:5px solid #f1e6cf;border-radius:14px;box-shadow:0 0 0 3px rgba(217,164,65,.8),0 12px 30px rgba(0,0,0,.5);transform-origin:50% 50%;animation:girarTel 2.8s cubic-bezier(.6,0,.3,1) infinite}
+#girar .tel::before{content:"";position:absolute;top:7px;left:50%;width:18px;height:4px;margin-left:-9px;border-radius:4px;background:#f1e6cf;opacity:.8}
+#girar .tel::after{content:"";position:absolute;inset:20px 8px 10px;border-radius:6px;background:linear-gradient(160deg,#d9a441,#2f7f79);opacity:.85}
+#girar .seta{position:absolute;top:calc(50% - 185px);width:72px;height:72px;color:#d9a441;animation:girarSeta 2.8s ease-in-out infinite}
+#girar b{font-weight:600;font-size:clamp(20px,6vw,28px);line-height:1.2}
+#girar small{display:block;margin-top:6px;font:600 clamp(13px,3.6vw,16px) 'Inter',system-ui,sans-serif;opacity:.85}
+@keyframes girarTel{0%,15%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(-90deg);opacity:.0}}
+@keyframes girarSeta{0%,10%{opacity:0}30%,60%{opacity:1}80%,100%{opacity:0}}
+@media (orientation:portrait) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:700px){
+  #girar{display:flex}
+  #moldura{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){#girar .tel{animation:none;transform:rotate(-90deg)}#girar .seta{animation:none;opacity:1}}
+
+/* ===== Glossario (canto esquerdo, logo abaixo do Capital) ===== */
+#lateral{position:absolute;z-index:30;left:2cqw;top:8.5cqw;display:flex;flex-direction:column;align-items:flex-start;gap:.8cqw;max-width:34cqw}
+#lateral #pool{position:static;left:auto;top:auto}
+#glosBtn{display:inline-flex;align-items:center;gap:.55cqw;max-width:100%;padding:.5cqw 1cqw;border-radius:12px;cursor:pointer;color:var(--tinta);font:700 clamp(9px,1.3cqw,14px) var(--ui);background:rgba(247,239,220,.94);border:2px solid rgba(217,164,65,.8);box-shadow:0 5px 12px -4px rgba(0,0,0,.5);transition:transform .15s,background .25s,box-shadow .25s}
+#glosBtn:hover{transform:translateY(-2px)}#glosBtn:active{transform:scale(.96)}
+#glosBtn svg{width:1.3em;height:1.3em;flex:none;color:var(--argila)}
+#glosBtn .gl-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#glosBtn .gl-mais{flex:none;padding:0 .5cqw;border-radius:8px;background:var(--ouro);color:var(--tinta);font-size:.85em}
+#glosBtn .gl-mais[hidden]{display:none}
+#glosBtn.tem{background:linear-gradient(135deg,#fffaf0,#f6dcb4);border-color:var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 8px 18px -4px rgba(0,0,0,.45);animation:glosPop .35s ease}
+@keyframes glosPop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#glosBtn.tem{animation:none}}
+@media (hover:none) and (pointer:coarse){#glosBtn{min-height:32px}#glosBtn:hover{transform:none}}
+
+#glosPanel{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:3cqw;background:rgba(12,26,20,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#glosPanel.aberto{display:flex;animation:glosIn .25s ease both}
+@keyframes glosIn{from{opacity:0}}
+.glosCx{display:flex;flex-direction:column;width:min(100%,78cqw);max-height:100%;color:var(--tinta);border-radius:2cqw;overflow:hidden;background:linear-gradient(160deg,#fffaf0,#f6e1b8);border:3px solid #8a4a26;box-shadow:0 0 0 4px #fbf0d6,0 0 0 6px var(--ouro),0 24px 50px -10px rgba(0,0,0,.65)}
+.glosCx header{display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.2cqw 2cqw;border-bottom:2px solid rgba(138,74,38,.25)}
+.glosCx h2{margin:0;font:600 clamp(14px,2.4cqw,26px)/1.1 var(--serif)}
+#glosX{flex:none;width:clamp(26px,3.6cqw,38px);height:clamp(26px,3.6cqw,38px);display:grid;place-items:center;border:none;border-radius:50%;cursor:pointer;color:#fff8e8;font:700 clamp(14px,2cqw,22px)/1 var(--ui);background:var(--argila);box-shadow:0 4px 10px -3px rgba(0,0,0,.5)}
+#glosLista{margin:.6cqw .5cqw .8cqw 0;padding:.6cqw 1.5cqw .6cqw 2cqw;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;gap:.9cqw 2.2cqw;align-content:start}
+#glosLista .sec{grid-column:1/-1;margin:0;font:700 clamp(8px,1.05cqw,11px) var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgba(58,36,23,.6)}
+#glosLista .item{margin:0;padding:.8cqw 1cqw;border-radius:1cqw;background:rgba(255,255,255,.45);border-left:4px solid var(--argila)}
+#glosLista .item.agora{background:rgba(217,164,65,.24);border-left-color:var(--ouro)}
+#glosLista dt{margin:0 0 .2cqw;font:700 clamp(10px,1.5cqw,16px) var(--serif);color:var(--argila-esc)}
+#glosLista dd{margin:0;font:500 clamp(9px,1.3cqw,14px)/1.35 var(--texto)}
+/* barra de rolagem no tema: trilho de pergaminho, alça de argila com aro dourado */
+#glosLista::-webkit-scrollbar{width:12px}
+#glosLista::-webkit-scrollbar-track{border-radius:99px;background:rgba(138,74,38,.14);box-shadow:inset 0 0 0 1px rgba(138,74,38,.22)}
+#glosLista::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid #f3dca8;background:linear-gradient(90deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 1px var(--ouro)}
+#glosLista::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#e6b95a,var(--ouro) 55%,#b8862a)}
+@supports not selector(::-webkit-scrollbar){#glosLista{scrollbar-width:thin;scrollbar-color:var(--argila) rgba(138,74,38,.18)}}
+</style>
+</head>
+<body>
+<div id="moldura"><div id="tela">
+  <div id="bg"></div><div id="vig"></div>
+  <div id="hud"><div id="chip"></div><div id="inds"></div></div>
+  <div id="lateral"><div id="pool"></div><button id="glosBtn" type="button" aria-haspopup="dialog" aria-controls="glosPanel" aria-label="Abrir glossário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="gl-txt">Glossário</span><span class="gl-mais" hidden></span></button></div>
+  <div id="rRet"></div>
+  <div id="rWrap"><div id="rCx" class="narrador"><div id="rNome"></div><div id="rTxt" aria-live="polite"></div><button id="rAdv" type="button" aria-label="Avançar texto">&raquo;</button></div></div>
+  <img id="logo" src="assets/logo/icone_fundo.png" alt="Barco Cheio">
+  
+<div id="glosPanel" role="dialog" aria-modal="true" aria-labelledby="glosTit"><div class="glosCx"><header><h2 id="glosTit">Glossário</h2><button id="glosX" type="button" aria-label="Fechar glossário">&times;</button></header><div id="glosLista"></div></div></div>
+<div id="palco"></div>
+</div></div>
+<script>
+
+var ICO = {
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  anchor:'<path d="M12 22V8"/><circle cx="12" cy="5" r="3"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5"/><path d="M12 6v2M12 16v2"/>',
+  badge:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+  lifebuoy:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>',
+  droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  wave:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  fuel:'<path d="M3 22h12"/><path d="M4 9h10"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>',
+  wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+  sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>',
+  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
+};
+function I(n, fill){ return '<svg class="svgi" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'; }
+
+var PROXIMA = 'rodada2.html';
+var FUNDOS = { mesa:'assets/bg/bg_mesa_redonda.jpg', petroleo:'assets/bg/bg_petroleo.jpeg', eolico:'assets/bg/bg_eolico.jpeg', mangue:'assets/bg/bg_mangue.jpeg' };
+var IND = { nat:{n:'Natureza',i:'leaf'}, eco:{n:'Economia local',i:'anchor'}, com:{n:'Comunidade',i:'home'}, cli:{n:'Clima',i:'sun'} };
+var G = {
+  indigena:{ret:'assets/personagens/indigena.png', n:'Povos indígenas', ic:'assets/icon/icon_indigena.png', cor:'#2b6a4c', quem:'Temó', voto:{A:0,B:0,C:1}, rec:I('badge')+' Aval comunitário', sim:'Conta com a gente.', nao:'Sem escuta, sem aval.'},
+  onu:{ret:'assets/personagens/governo.png', n:'Governo', ic:'assets/icon/icon_onu_federal.png', cor:'#2a5f8a', quem:'Helena', voto:{A:1,B:1,C:1}, rec:I('lifebuoy')+' Fundo de Emergência +'+I('coin')+'1', sim:'Dá pra tocar no orçamento.', nao:'Não fecha na lei.'},
+  cientista:{ret:'assets/personagens/cientista.png', n:'Cientista', ic:'assets/icon/icon_ong_ciencia.png', cor:'#0e7173', quem:'Ariel', voto:{A:0,B:1,C:1}, rec:I('chart')+' Dados e previsão', sim:'Os dados apoiam.', nao:'Os números dizem que não.'},
+  privado:{ret:'assets/personagens/setor_privado.png', n:'Setor privado', ic:'assets/icon/icon_setor_privado.png', cor:'#b0446a', quem:'Isadora', voto:{A:1,B:1,C:0}, rec:I('coin')+' Capital +3', sim:'Posso colocar capital nisso.', nao:'Não vejo retorno.'}
+};
+var ORDEM = ['indigena','onu','cientista','privado'];
+var PROP = {
+  A:{t:'Ampliar o terminal de petróleo', i:'fuel', cor:'#b23a2a', custo:1, bg:'petroleo', ef:{eco:3,nat:-3,cli:-2,com:-1}, d:'Barato e rápido. Pesa no mar.'},
+  B:{t:'Parque eólico offshore', i:'wind', cor:'#2a5f8a', custo:4, bg:'eolico', ef:{cli:3,eco:1,nat:-1,com:-1}, d:'Menos carbono ao operar, mas caro, perto da pesca e com custos escondidos.'},
+  C:{t:'Energia comunitária + mangue', i:'sprout', cor:'#2f6b4f', custo:3, bg:'mangue', ef:{com:3,nat:2,cli:1,eco:-1}, d:'Devagar, e fortalece quem vive aqui.'}
+};
+
+var ROLE = {
+  indigena:{
+    abertura:'Da beira do manguezal, você ouve o terminal roncar a noite inteira. O porto precisa de energia, e todo mundo já olha pro seu território. Quatro grupos, um orçamento curto e uma escolha que vai marcar a costa pelos próximos anos.',
+    entrega:'Toque para dar o aval',
+    previsao:'Nosso povo já via a maré mudar antes dos números.',
+    pref:'C', dica:'Seu povo vive do mangue. A proposta comunitária é a que mais combina com o seu território.',
+    ressalva:'Propus, mas isso fere o meu território.',
+    evento:{A:'Eu avisei. O óleo entrou no manguezal onde a minha gente pesca.', B:'As turbinas não ouviram o rio nem a gente. Pelo menos os barcos voltam logo.', C:'O mangue que a gente replantou segurou a onda. Isso é saber do território.'},
+    semAval:'Sem o aval dos povos indígenas, a comunidade reage: conflito no território.',
+    semAvalEu:'Você propôs contra o próprio território, e a comunidade cobra uma explicação.',
+    fim:{3:'A costa saiu inteira e o território foi ouvido. A sua palavra pesou na mesa.',2:'O mar aguentou, mas o território ficou com marcas. Da próxima vez, a escuta vem antes.',1:'O barco flutua, mas o território pagou caro. Vai ser preciso falar mais alto.',0:'O território não aguentou o peso das decisões.'}
+  },
+  onu:{
+    abertura:'Você abre a pasta do orçamento: pouco dinheiro, muita pressão e um prazo que não espera. O terminal está no limite, e o apagão chega antes do verão. Quatro grupos, uma mesa e uma escolha que vai marcar a costa.',
+    entrega:'Toque para liberar o fundo',
+    previsao:'Preciso de número na mão pra defender qualquer coisa no orçamento.',
+    pref:'B', dica:'Você responde pelo licenciamento e pela meta de clima. O parque eólico cabe nos dois, mas custa caro.',
+    ressalva:'Propus, mesmo com ressalvas.',
+    evento:{A:'O licenciamento passou, o risco também. Agora a conta chega no orçamento público.', B:'Dano previsto em contrato e coberto pelo seguro. A fiscalização funcionou.', C:'Pouco dano e pouca despesa. É raro a política pública sair barata assim.'},
+    semAval:'Sem o aval dos povos indígenas, a comunidade reage: o licenciamento vira disputa no território.',
+    semAvalEu:'',
+    fim:{3:'A costa saiu inteira e o fundo rendeu. Política pública com confiança local funciona.',2:'A costa aguentou, mas o orçamento sentiu. A próxima rodada vai pedir mais cuidado.',1:'O barco flutua, por pouco. O fundo vai precisar render mais.',0:'O orçamento não segurou. É hora de refazer a conta.'}
+  },
+  cientista:{
+    abertura:'Você confere as curvas pela terceira vez: ressaca forte a caminho e um terminal no limite. Os modelos estão prontos. Falta a mesa decidir olhando pra eles. Quatro grupos, um orçamento curto e uma escolha que vai marcar a costa.',
+    entrega:'Toque para entregar os dados',
+    previsao:'Conferi os modelos três vezes.',
+    pref:'C', dica:'Os seus modelos mostram que o mangue em pé reduz o dano da ressaca. A proposta comunitária é a que os dados sustentam.',
+    ressalva:'Propus, mesmo contra o que os dados indicam.',
+    evento:{A:'Estava no relatório. Odeio acertar desse jeito.', B:'Dentro da margem do modelo. Só não contava com os barcos sumindo da baía.', C:'Bateu com a simulação. O mangue funciona como defesa, e agora tem dado pra provar.'},
+    semAval:'Sem o aval dos povos indígenas, a comunidade reage: os dados de campo ficam sem acesso ao território.',
+    semAvalEu:'',
+    fim:{3:'A costa saiu inteira e os dados venceram o chute. A mesa aprendeu a ouvir os números.',2:'A costa aguentou, mas os dados já mostram o desgaste. A próxima rodada vai cobrar atenção.',1:'O barco flutua, por pouco. Os números pedem mais cuidado.',0:'Os indicadores não aguentaram. Os dados já avisavam.'}
+  },
+  privado:{
+    abertura:'Você sabe que o terminal está no limite e que o apagão chega antes do verão. Capital existe, mas só vira projeto com a mesa fechada. Quatro grupos, um orçamento curto e uma escolha que vai marcar a costa.',
+    entrega:'Toque para colocar o capital',
+    previsao:'Preciso de risco medido antes de assinar qualquer cheque.',
+    pref:'B', dica:'Você tem capital e quer retorno de longo prazo. O parque eólico é o investimento que sua diretoria aprovaria.',
+    ressalva:'Propus, mesmo sem retorno claro pra minha empresa.',
+    evento:{A:'Barato no papel, caro no mar. Esse prejuízo vai aparecer no balanço.', B:'Dano coberto pelo seguro. Investimento de longo prazo tem disso.', C:'Retorno lento, mas o risco caiu muito. Isso também é resultado.'},
+    semAval:'Sem o aval dos povos indígenas, a comunidade reage: o projeto ganha risco jurídico e reputacional.',
+    semAvalEu:'',
+    fim:{3:'A costa saiu inteira e o capital rendeu. Lucro e costa de pé, na mesma conta.',2:'A costa aguentou, mas o balanço tem cicatrizes. A próxima rodada vai pedir mais cuidado.',1:'O barco flutua, por pouco. O capital vai precisar render com mais critério.',0:'O barco furou e o investimento foi junto.'}
+  }
+};
+var papel = 'privado', ind = {nat:6,eco:6,com:6,cli:6}, cap = 0, escolha = null, votos = {}, sofreu = [];
+try { papel = sessionStorage.getItem('cop31_papel') || papel; } catch(e){}
+if(!G[papel]) papel = 'privado';
+var R = ROLE[papel];
+var $ = function(i){return document.getElementById(i)}, palco = $('palco');
+function quem(id, txt){ return '<b class="quem" style="color:'+G[id].cor+'">'+G[id].quem+'</b><span style="display:inline-block;width:.4em"></span><em>“'+txt+'”</em>'; }
+
+function hud(){
+  var g = G[papel], nome = g.quem;
+  $('chip').style.setProperty('--cor', g.cor);
+  $('chip').innerHTML = '<img src="'+g.ic+'" alt=""><div><small>VOCÊ</small><b>'+nome+'</b></div>';
+  $('inds').innerHTML = Object.keys(IND).map(function(k){
+    return '<div class="ind'+(ind[k]<=3?' baixo':'')+'" id="i_'+k+'">'+I(IND[k].i)+IND[k].n+' · '+ind[k]+'/10<div class="barra"><i style="width:'+ind[k]*10+'%"></i></div></div>';
+  }).join('');
+}
+function mudar(ef){
+  Object.keys(ef).forEach(function(k){ ind[k] = Math.max(0, Math.min(10, ind[k]+ef[k])); });
+  hud();
+  Object.keys(ef).forEach(function(k){ if(!ef[k]) return; var d=document.createElement('span'); d.className='d '+(ef[k]>0?'mais':'menos'); d.textContent=(ef[k]>0?'+':'')+ef[k]; $('i_'+k).appendChild(d); });
+}
+function pool(){ var p=$('pool'); p.style.display='flex'; p.innerHTML='<span>'+I('coin')+' Capital: '+cap+'</span>'; }
+function fundo(k){ $('bg').style.backgroundImage="url('"+FUNDOS[k]+"')"; }
+function tela(html){ palco.innerHTML=html; Array.prototype.forEach.call(palco.children,function(c){c.classList.add('fade')}); window.glosTela&&glosTela(); }
+function efs(ef){ return Object.keys(ef).map(function(k){return '<span class="ef '+(ef[k]>0?'mais':'menos')+'">'+I(IND[k].i)+(ef[k]>0?'+':'')+ef[k]+'</span>';}).join(''); }
+
+var CX = {
+  indigena:{nome:'TEMÓ YARIPO',cargo:'liderança e porta-voz',caixa:'assets/caixa_dialogo/dialogo_indigena.jpeg'},
+  onu:{nome:'HELENA LUND',cargo:'gestora pública da zona costeira',caixa:'assets/caixa_dialogo/dialogo_governo.jpeg'},
+  cientista:{nome:'ARIEL DUARTE',cargo:'pesquisa oceânica',caixa:'assets/caixa_dialogo/dialogo_cientista.jpeg'},
+  privado:{nome:'ISADORA NOGUEIRA',cargo:'diretora de inovação',caixa:'assets/caixa_dialogo/dialogo_setor_privado.jpeg'}
+};
+function plain(s){ var d=document.createElement('div'); d.innerHTML=s; return d.textContent; }
+var rWrap=$('rWrap'), rCx=$('rCx'), rTxt=$('rTxt'), rNome=$('rNome'), rRet=$('rRet'), rAdv=$('rAdv');
+var dg={ativo:false,digitando:false,timer:null,texto:'',prox:null};
+var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function digitar(t){
+  clearTimeout(dg.timer); dg.texto=t; dg.digitando=true; dg.ativo=true; window.glosFala&&glosFala(t);
+  rTxt.innerHTML='<span class="letras"></span><span class="cursor">▌</span>';
+  var l=rTxt.querySelector('.letras'), i=0;
+  if(reduz){ l.textContent=t; dg.digitando=false; window.glosTick&&glosTick(1e9); return; }
+  (function passo(){ if(i<t.length){ i++; l.textContent=t.slice(0,i); window.glosTick&&glosTick(i); dg.timer=setTimeout(passo,18); } else dg.digitando=false; })();
+}
+var RET_ALT = { indigena:['indigena.png','personagem_indigena.png'], onu:['governo.png','governo_onu.png','onu.png'], cientista:['cientista.png','personagem_cientista.png'], privado:['setor_privado.png','personagem_setor_privado.png'] };
+function setRet(im, id){ var l=RET_ALT[id], k=0; im.onerror=function(){ if(++k<l.length) im.src='assets/personagens/'+l[k]; }; im.src='assets/personagens/'+l[0]; }
+function mostrarFala(s){
+  if(s.id){
+    var c=CX[s.id], g=G[s.id];
+    rCx.className='classe'; rCx.style.setProperty('--cor',g.cor); rCx.style.backgroundImage="url('"+c.caixa+"')";
+    rNome.innerHTML=''; rNome.appendChild(document.createTextNode(c.nome+' '));
+    var cg=document.createElement('span'); cg.className='cargo'; cg.textContent='· '+c.cargo; rNome.appendChild(cg);
+    rRet.innerHTML=''; var im=new Image(); im.alt=''; setRet(im,s.id); rRet.appendChild(im);
+    rWrap.classList.add('comret'); requestAnimationFrame(function(){ rRet.classList.add('vis'); });
+  } else {
+    rCx.className='narrador'; rCx.style.backgroundImage='none'; rNome.textContent='';
+    rRet.classList.remove('vis'); rWrap.classList.remove('comret');
+  }
+  rWrap.classList.add('vis'); digitar(s.txt);
+}
+function dialogo(steps, cb){
+  var i=0;
+  dg.prox=function(){ if(i>=steps.length){ cb(); return; } mostrarFala(steps[i++]); };
+  dg.prox();
+}
+function avancar(){
+  if(!dg.ativo) return;
+  if(dg.digitando){ clearTimeout(dg.timer); var l=rTxt.querySelector('.letras'); if(l) l.textContent=dg.texto; dg.digitando=false; window.glosTick&&glosTick(1e9); return; }
+  dg.ativo=false; rWrap.classList.remove('vis'); rRet.classList.remove('vis');
+  setTimeout(dg.prox,280);
+}
+rCx.addEventListener('click',function(e){ if(!rAdv.contains(e.target)) avancar(); });
+rAdv.addEventListener('click',function(e){ e.stopPropagation(); avancar(); });
+document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&dg.ativo){ e.preventDefault(); avancar(); } });
+function cena(narr, falas, cb){
+  var s=[]; if(narr) s.push({txt:plain(narr)});
+  falas.forEach(function(f){ s.push({id:f.id,txt:f.t}); });
+  tela(''); dialogo(s,cb);
+}
+function narra(txt, cb){ tela(''); dialogo([{txt:plain(txt)}],cb); }
+
+function abertura(){
+  fundo('petroleo'); hud();
+  tela('<h2 class="titulo">Rodada 1 · Transição Energética</h2><p class="sub">Energia limpa ou infraestrutura fóssil? O que pesa mais: o ambiente ou o desenvolvimento?</p>');
+  dialogo([{txt:'“'+R.abertura+'”'}], contribuir);
+}
+
+function contribuir(){
+  fundo('mesa');
+  var h = '<h2 class="titulo">Cada grupo coloca algo na mesa</h2><p class="sub">Ninguém resolve nada sozinho. Entregue o que o seu grupo tem.</p><div class="cards">';
+  ORDEM.forEach(function(id){ var g=G[id], eu=id===papel;
+    h += '<'+(eu?'button':'div')+' class="card'+(eu?'':' espera')+'" id="c_'+id+'" style="--cor:'+g.cor+'"><img src="'+g.ic+'" alt=""><h3>'+g.n+(eu?' (você)':'')+'</h3><p>'+g.rec+'</p><p id="s_'+id+'">'+(eu?R.entrega:'Aguardando…')+'</p></'+(eu?'button':'div')+'>';
+  });
+  tela(h+'</div><button class="btn" id="nb" disabled>Seguir</button>');
+  $('c_'+papel).onclick = function(){
+    this.onclick=null; var feitos=0;
+    ORDEM.forEach(function(id,i){ setTimeout(function(){
+      var c=$('c_'+id); c.classList.remove('espera'); c.classList.add('cheio'); $('s_'+id).innerHTML=I('check')+' Entregue';
+      if(id==='privado') cap+=3; if(id==='onu') cap+=1; pool();
+      if(++feitos===4) $('nb').disabled=false;
+    }, i*450); });
+  };
+  $('nb').onclick = previsao;
+}
+
+function previsao(){
+  fundo('mesa');
+  var txt = 'Daqui a pouco vem uma ressaca forte. Se o terminal de petróleo for ampliado, o risco de vazamento é alto. Mangue em pé segura a onda. Decidam sabendo disso.';
+  var f = [{id:'cientista', t:(papel==='cientista'?R.previsao+' ':'')+txt}];
+  if(papel!=='cientista') f.push({id:papel, t:R.previsao});
+  cena('', f, debateLimpa);
+}
+
+function debateLimpa(){
+  fundo('eolico');
+  cena('<em>“A mesa começa a pesar as saídas. O parque eólico parece a mais fácil de defender: afinal, é energia limpa.”</em>', [
+    {id:'privado', t:'Eólica é a saída mais fácil de vender: energia limpa, sem fumaça no porto.'},
+    {id:'indigena', t:'Limpa? Antes de virar vento, aquilo tudo foi minério. Alguém já contou o que a extração faz com a terra e com a água?'},
+    {id:'cientista', t:'A pergunta faz sentido. A eólica emite bem menos carbono que o petróleo, os dados mostram. Mas limpa não é sem custo: toda turbina começa numa mina.'},
+    {id:'cientista', t:'E depois de instalada vem a manutenção, com navios e equipamentos que queimam combustível e emitem CO₂.'},
+    {id:'privado', t:'E quanto tempo dura? O projeto prevê de 20 a 25 anos, mas vento forte, raio, chuva, sal e colisão desgastam as pás bem antes disso.'},
+    {id:'onu', t:'Aí é trocar, desmontar e descartar. Isso precisa entrar na conta do licenciamento, não pode ficar fora da mesa.'},
+    {id:'indigena', t:'Se não pesa no solo, com a extração, pesa na atmosfera. Esse é um assunto que precisa ser discutido, não só aplaudido.'}
+  ], pontosLimpa);
+}
+
+function pontosLimpa(){
+  var itens = [
+    {i:'mountain', t:'Extração mineral', d:'Aço, cobre, concreto e outros metais saem de minas. Mexe com o solo e a água.'},
+    {i:'fuel', t:'Manutenção', d:'Navios e equipamentos pesados queimam combustível e emitem CO₂.'},
+    {i:'clock', t:'Vida útil', d:'Projeto de 20 a 25 anos, mas vento forte, raio, chuva, sal e colisão podem gastar antes.'},
+    {i:'trash', t:'Fim de vida', d:'As pás são difíceis de reciclar. Pra onde vai o que sobrar?'}
+  ];
+  var h = '<h2 class="titulo">Energia limpa não é tão limpa assim</h2><div class="cards">';
+  itens.forEach(function(x){
+    h += '<div class="card"><span class="em" style="color:var(--argila)">'+I(x.i)+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></div>';
+  });
+  h += '</div><button class="btn" id="nb">Seguir para as propostas</button>';
+  tela(h);
+  $('nb').onclick = function(){ propostas(); };
+}
+
+function propostas(msg){
+  fundo('mesa');
+  var h = '<h2 class="titulo">Quem tem a palavra final sobre o porto?</h2><p class="sub">'+(msg||'Escolha a proposta do seu grupo. Depois a mesa vota: precisa de 3 dos 4.')+'</p><div class="cards">';
+  ['A','B','C'].forEach(function(k){ var p=PROP[k], falta=cap<p.custo;
+    h += '<button class="card" data-k="'+k+'"'+(falta?' disabled':'')+'><span class="em">'+I(p.i)+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="efs">'+efs(p.ef)+'</div><p><b>Custo: '+I('coin')+p.custo+'</b>'+(falta?' · falta capital':'')+'</p>'+'</button>';
+  });
+  tela(h+'</div>');
+  Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ escolha=b.dataset.k; fundo('mesa'); votar(); }; });
+}
+
+function votar(){
+  votos = {}; ORDEM.forEach(function(id){ votos[id] = id===papel ? 1 : G[id].voto[escolha]; });
+  mostrarVotos();
+}
+function mostrarVotos(){
+  var sim = ORDEM.filter(function(id){return votos[id]}).length, p = PROP[escolha], ok = sim>=3;
+  var h = '<h2 class="titulo">'+I(p.i)+' '+p.t+'</h2><p class="sub">'+(ok?'Aprovado: '+sim+' de 4.':'Sem maioria: só '+sim+' de 4.')+'</p><div class="cards">';
+  ORDEM.forEach(function(id){ var g=G[id], v=votos[id], eu=id===papel;
+    var fala = eu ? (G[id].voto[escolha] ? 'É a minha proposta.' : R.ressalva) : (v?g.sim:g.nao);
+    h += '<div class="card" style="--cor:'+g.cor+'"><span class="voto '+(v?'sim':'nao')+'">'+I(v?'check':'x')+'</span><img src="'+g.ic+'" alt=""><h3>'+g.quem+'</h3><p class="fala">“'+fala+'”</p></div>';
+  });
+  h += '</div><div class="cards">';
+  if(ok) h += '<button class="btn" id="b1">Fechar o acordo</button>';
+  else {
+    var pode = cap >= p.custo+1;
+    var alvo = ORDEM.filter(function(id){return !votos[id]})[0];
+    h += '<button class="btn" id="b2"'+(pode?'':' disabled')+'>Negociar com '+G[alvo].quem+' (−'+I('coin')+'1)</button><button class="btn leve" id="b3">Outra proposta</button>';
+  }
+  tela(h+'</div>');
+  if(ok) $('b1').onclick=aprovar;
+  else {
+    $('b2').onclick=function(){ cap-=1; pool(); var n=ORDEM.filter(function(id){return !votos[id]}); votos[n[0]]=1; mostrarVotos(); };
+    $('b3').onclick=function(){ propostas('Sem 3 votos não sai nada. Tente outra proposta.'); };
+  }
+}
+
+function aprovar(){
+  var p = PROP[escolha], ef = {}; Object.keys(p.ef).forEach(function(k){ef[k]=p.ef[k]});
+  cap -= p.custo; pool();
+  var msg = 'O acordo saiu. Os efeitos aparecem nos indicadores.';
+  var semAval = !votos.indigena || (papel==='indigena' && G.indigena.voto[escolha]===0);
+  if(semAval && escolha!=='C'){
+    var pen = escolha==='A'?2:1; ef.com -= pen;
+    msg += ' '+((papel==='indigena' && R.semAvalEu) ? R.semAvalEu : R.semAval);
+  }
+  fundo(PROP[escolha].bg); mudar(ef);
+  narra('<em>“'+msg+'”</em>', evento);
+}
+
+function evento(){
+  var ef, tx;
+  if(escolha==='A'){ ef={nat:-3,eco:-2}; tx='A ressaca rompeu o duto do terminal. Óleo na praia e nos manguezais.'; }
+  else if(escolha==='B'){ ef={com:-1,nat:-1}; tx='A ressaca danificou parte das turbinas e afastou os barcos de pesca por alguns dias.'; }
+  else { ef={nat:0}; tx='A ressaca chegou, mas o mangue restaurado segurou a onda. Quase nenhum estrago.'; }
+  fundo(PROP[escolha].bg); mudar(ef);
+  cena('<em>“'+tx+'”</em>', [{id:papel, t:R.evento[escolha]}], fundoEmergencia, 'Ver o que dá pra salvar');
+}
+
+function fundoEmergencia(){
+  fundo('mesa');
+  var eu = papel==='onu';
+  var h = '<h2 class="titulo">'+I('lifebuoy')+' Fundo de Emergência</h2><p class="sub">'+(eu?'Você pode recuperar 1 ponto de um indicador. Qual a mesa escolhe?':'Helena pode recuperar 1 ponto de um indicador. Qual a mesa escolhe?')+'</p><div class="cards">';
+  Object.keys(IND).forEach(function(k){ h += '<button class="card" data-k="'+k+'"><span class="em tipo">'+I(IND[k].i)+'</span><h3>'+IND[k].n+'</h3><p>Agora: '+ind[k]+'/10</p></button>'; });
+  tela(h+'</div>');
+  Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ var e={}; e[b.dataset.k]=1; mudar(e); setTimeout(resumo,900); }; });
+}
+
+function resumo(){
+  fundo('mesa');
+  var min = Math.min(ind.nat,ind.eco,ind.com,ind.cli), soma = ind.nat+ind.eco+ind.com+ind.cli, perdeu = min<=0;
+  var est = perdeu ? 0 : min>=5 && soma>=24 ? 3 : min>=3 ? 2 : 1;
+  try { sessionStorage.setItem('cop31_ind', JSON.stringify(ind)); sessionStorage.setItem('cop31_cap', cap); sessionStorage.setItem('cop31_r1', escolha); } catch(e){}
+  var tx = R.fim[est];
+  var st = perdeu ? I('droplet',true) : [1,2,3].map(function(n){ return '<span class="'+(n<=est?'':'vazia')+'">'+I('star',true)+'</span>'; }).join('');
+  tela('<h2 class="titulo">'+(perdeu?'O barco furou':'Fim da Rodada 1')+'</h2><div class="estrelas">'+st+'</div><div class="perg"><em>'+tx+'</em><br>'+(perdeu?'Quer tentar de novo?<br>':'')+I('coin')+' Capital que sobrou: <b>'+cap+'</b>'+(perdeu?'':' (vai com você pra Rodada 2)')+'</div><button class="btn" id="nb">'+(perdeu?'Tentar de novo':'Rodada 2')+'</button>');
+  $('nb').onclick = function(){
+    if(!perdeu){ location.href = PROXIMA; return; }
+    ind = {nat:6,eco:6,com:6,cli:6}; cap = 0; escolha = null; votos = {};
+    $('pool').style.display = 'none'; abertura();
+  };
+}
+
+(function precarregar(){
+  var urls = [];
+  Object.keys(FUNDOS).forEach(function(k){ urls.push(FUNDOS[k]); });
+  Object.keys(G).forEach(function(k){ urls.push(G[k].ic); urls.push(G[k].ret); });
+  urls.forEach(function(u){ var im = new Image(); im.src = u; });
+})();
+
+abertura();
+
+(function(){
+  var TERMOS = [["Área marinha protegida", "Trecho do mar onde a pesca é limitada ou proibida pra o peixe se recuperar. Exige fiscalização."], ["Arrasto", "Pesca com redes pesadas que raspam o fundo do mar e levam também espécies que ninguém queria pegar."], ["Auditoria", "Conferência independente dos números, pra ver se o que foi declarado bate com a realidade."], ["Aval comunitário", "Consentimento dos povos e comunidades do território. Sem ele, a comunidade reage e a proposta vira conflito."], ["Capital", "Dinheiro disponível pra colocar nos projetos. Cada proposta tem um custo em capital."], ["Defeso", "Período em que a pesca é proibida porque o peixe está se reproduzindo. Custa hoje e garante a safra de amanhã."], ["Estoque pesqueiro", "Quantidade de peixe disponível no mar. Se a pesca tira mais do que o estoque repõe, ele cai."], ["Fiscalização", "Controle feito por órgãos públicos pra garantir que as regras sejam cumpridas. Custa caro."], ["Fundo de Emergência", "Reserva do governo: depois de um evento ruim, recupera 1 ponto de um indicador."], ["Indicadores", "Natureza, Economia local, Comunidade e Clima. Se qualquer um chegar a zero, o barco afunda."], ["Licenciamento", "Autorização oficial pra um projeto funcionar. Precisa considerar o impacto ambiental e fechar na lei."], ["Manejo conjunto", "Regras de uso do território decididas junto com quem vive e trabalha nele."], ["Manguezal", "Floresta costeira de água salobra. Protege a costa da ressaca e é berçário de peixes."], ["Offshore", "Instalado no mar, longe da costa. Exemplo: parque eólico offshore."], ["Pesca artesanal", "Pesca em pequena escala, com barcos menores, feita por comunidades locais."], ["Pesca industrial", "Pesca em grande escala, com barcos e redes grandes. Rende muito e emprega pouco."], ["Policentricidade", "Vários centros de decisão, sem que nenhum tenha todo o poder."], ["Rastreabilidade", "Poder mostrar de onde o produto vem. Peixe com origem comprovada vale mais no mercado."], ["Série histórica", "Números de vários anos seguidos, usados pra enxergar tendências, como a queda do estoque."], ["Sobrepesca", "Tirar mais peixe do que o estoque consegue repor. A pesca cai nos anos seguintes."]];
+  var NESTA = ["Aval comunitário", "Capital", "Fiscalização", "Fundo de Emergência", "Indicadores", "Licenciamento", "Manguezal", "Offshore"];
+  var PAD = {
+    'Área marinha protegida':'áreas? marinhas? protegidas?',
+    'Arrasto':'arrastos?',
+    'Auditoria':'auditorias?(?! da pesca)',
+    'Aval comunitário':'aval(?: comunitário)?',
+    'Capital':'capital',
+    'Defeso':'defesos?',
+    'Estoque pesqueiro':'estoques?(?: pesqueiros?)?',
+    'Fiscalização':'fiscaliza(?:ção|ções)|fiscalizar',
+    'Fundo de Emergência':'fundo de emergência|liberar o fundo|fundo (?:rendeu|vai precisar)',
+    'Indicadores':'indicador(?:es)?',
+    'Licenciamento':'licenciamentos?|licenciar|licença',
+    'Manejo conjunto':'manejo(?: conjunto)?',
+    'Manguezal':'mangue(?:zal|zais)?',
+    'Offshore':'offshore',
+    'Pesca artesanal':'pesca artesanal|pesca pequena|artesana(?:l|is)',
+    'Pesca industrial':'pesca industrial|frota industrial|industriais',
+    'Policentricidade':'policentricidade|policêntric[oa]s?',
+    'Rastreabilidade':'rastreabilidade|origem comprovada|peixe com origem',
+    'Série histórica':'séries? históricas?',
+    'Sobrepesca':'sobrepesc(?:a|ar|ado|ados|ada|adas)'
+  };
+  var DEF = {}, RE = {};
+  TERMOS.forEach(function(t){ DEF[t[0]] = t[1]; });
+  NESTA.forEach(function(n){ RE[n] = new RegExp('(^|[^\\p{L}])(' + PAD[n] + ')(?![\\p{L}])', 'giu'); });
+
+  var $g = function(i){ return document.getElementById(i); };
+  var btn = $g('glosBtn'), pan = $g('glosPanel'), x = $g('glosX'), lista = $g('glosLista');
+  var rotulo = btn.querySelector('.gl-txt'), mais = btn.querySelector('.gl-mais');
+  var agora = [], ms = [];
+
+  // acha, em ordem de aparição, os termos desta rodada dentro de um texto
+  function achar(txt){
+    var tudo = [];
+    NESTA.forEach(function(n){
+      var re = RE[n], m; re.lastIndex = 0;
+      while((m = re.exec(txt))){
+        var ini = m.index + m[1].length;
+        tudo.push({ini:ini, fim:ini + m[2].length, nome:n});
+      }
+    });
+    tudo.sort(function(a,b){ return a.ini - b.ini; });
+    var out = [], ult = -1;
+    tudo.forEach(function(m){ if(m.ini >= ult){ out.push(m); ult = m.fim; } });
+    return out;
+  }
+  function unicos(lista){ var v = []; lista.forEach(function(m){ if(v.indexOf(m.nome) < 0) v.push(m.nome); }); return v; }
+
+  // atualiza o botão: o texto dele vira a palavra que está sendo dita
+  function mostrar(v, modo){
+    if(v.join('|') === agora.join('|')) return;
+    agora = v;
+    if(!v.length){
+      rotulo.textContent = 'Glossário'; mais.hidden = true;
+      btn.classList.remove('tem'); btn.setAttribute('aria-label', 'Abrir glossário');
+      return;
+    }
+    var nome = modo === 'fala' ? v[v.length - 1] : v[0];
+    rotulo.textContent = nome;
+    mais.hidden = v.length < 2; mais.textContent = '+' + (v.length - 1);
+    btn.classList.remove('tem'); void btn.offsetWidth; btn.classList.add('tem');
+    btn.setAttribute('aria-label', 'Glossário: ' + nome);
+  }
+  // chamados pelo diálogo (digitação) e pelas telas
+  window.glosFala = function(t){ ms = achar(t); mostrar([], 'fala'); };
+  window.glosTick = function(n){ mostrar(unicos(ms.filter(function(m){ return m.fim <= n; })), 'fala'); };
+  window.glosTela = function(){ ms = []; mostrar(unicos(achar($g('palco').textContent)), 'tela'); };
+
+  function item(n, dest){ return '<dl class="item' + (dest ? ' agora' : '') + '"><dt>' + n + '</dt><dd>' + DEF[n] + '</dd></dl>'; }
+  function montar(){
+    var h = '';
+    if(agora.length){
+      h += '<p class="sec">Em foco agora</p>' + agora.map(function(n){ return item(n, true); }).join('');
+      var resto = NESTA.filter(function(n){ return agora.indexOf(n) < 0; });
+      if(resto.length) h += '<p class="sec">Outros termos desta rodada</p>' + resto.map(function(n){ return item(n, false); }).join('');
+    } else {
+      h += '<p class="sec">Termos desta rodada</p>' + NESTA.map(function(n){ return item(n, false); }).join('');
+    }
+    lista.innerHTML = h; lista.scrollTop = 0;
+  }
+  function abrir(){ montar(); pan.classList.add('aberto'); x.focus(); }
+  function fechar(){ pan.classList.remove('aberto'); btn.focus(); }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); abrir(); });
+  btn.addEventListener('keydown', function(e){ e.stopPropagation(); });
+  x.addEventListener('click', function(e){ e.stopPropagation(); fechar(); });
+  pan.addEventListener('click', function(e){ e.stopPropagation(); if(e.target === pan) fechar(); });
+  pan.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key === 'Escape') fechar(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pan.classList.contains('aberto')) fechar(); });
+
+  // sincroniza com o que já está na tela (a abertura roda antes deste bloco)
+  if(dg.ativo){ var l = rTxt.querySelector('.letras'); glosFala(dg.texto); glosTick(l ? l.textContent.length : 0); }
+  else glosTela();
 })();
 </script>
 
