@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/favicon.png">
 <title>Introdução — Barco Cheio (COP 31 · Gestão Costeira)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +17,17 @@
     --tinta:      #3a2417;
     --floresta:   #14261d;
     --folha:      #2f6b4f;
-    --argila:     #b4532a;
-    --argila-esc: #8f3f1d;
+    --argila:     #2f7f79;
+    --argila-esc: #1f5c58;
     --areia:      #f1e6cf;
 
     --serif: 'Fraunces', 'Georgia', 'Times New Roman', serif;
     --texto: 'Lora', 'Georgia', serif;
     --ui:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-    --dlg-pad-top: 8%;
+    --dlg-pad-top: 13%;
     --dlg-pad-right: 10%;
-    --dlg-pad-bottom: 17%;
+    --dlg-pad-bottom: 15%;
     --dlg-pad-left: 9%;
     --raio-caixa: clamp(18px, 3.4cqw, 34px);
     --raio-card: clamp(14px, 2.4cqw, 26px);
@@ -63,7 +65,7 @@
   #introBg {
     position: absolute; inset: 0;
     background-size: cover; background-position: center;
-    filter: saturate(.72) sepia(.28) hue-rotate(-8deg) brightness(.78);
+    filter: saturate(.85) brightness(.8);
     transform: scale(1.04);
     animation: bgDrift 18s ease-in-out infinite;
     transition: opacity .6s ease;
@@ -85,21 +87,22 @@
   #titleScreen {
     position: absolute; inset: 0; z-index: 5;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw;
-    background: radial-gradient(ellipse at center, rgba(14,34,25,.62) 0%, rgba(10,24,18,.86) 100%);
+    background: radial-gradient(ellipse at center, rgba(251,244,227,.9) 0%, rgba(240,227,198,.82) 100%);
     opacity: 0; pointer-events: none; transition: opacity 1s ease;
   }
   #titleScreen.visible { opacity: 1; }
   .titleKicker {
     font-family: var(--ui); font-weight: 600; font-size: clamp(9px, 1.25cqw, 13px);
-    letter-spacing: .42em; text-transform: uppercase; color: #e9b48f;
+    letter-spacing: .42em; text-transform: uppercase; color: #1f5c58;
   }
-  .titleLine { width: 22cqw; height: 1px; background: linear-gradient(to right, transparent, rgba(233,180,143,.9), transparent); }
+  .titleLine { width: 22cqw; height: 1px; background: linear-gradient(to right, transparent, rgba(138,74,38,.8), transparent); }
   .titleMain {
     font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 7.2cqw, 76px); line-height: 1;
     color: #fbf3e1; letter-spacing: .01em; text-align: center; padding: 0 4cqw;
     text-shadow: 0 2px 30px rgba(0,0,0,.45);
     animation: titleIn 1.4s cubic-bezier(.2,.7,.2,1) both;
   }
+  .titleMain img { display: block; width: min(46cqw, 520px); height: auto; }
   .titleSub {
     font-family: var(--ui); font-weight: 600; font-size: clamp(8px, 1.2cqw, 13px);
     letter-spacing: .26em; text-transform: uppercase;
@@ -107,14 +110,15 @@
   }
 
   #logoSlot {
-    width: clamp(64px, 14cqw, 150px); aspect-ratio: 5 / 3;
+    width: clamp(80px, 19cqw, 200px); aspect-ratio: 1;
     display: flex; align-items: center; justify-content: center;
-    border: 2px dashed rgba(233,180,143,.7); border-radius: clamp(12px, 2.2cqw, 22px);
+    border: 2px dashed rgba(230,198,144,.7); border-radius: clamp(12px, 2.2cqw, 22px);
     background: rgba(247,239,220,.06);
     font-family: var(--ui); font-weight: 700; font-size: clamp(8px, 1.1cqw, 12px);
-    letter-spacing: .2em; text-transform: uppercase; color: rgba(233,180,143,.9); text-align: center;
+    letter-spacing: .2em; text-transform: uppercase; color: rgba(230,198,144,.9); text-align: center;
   }
-  #logoSlot.com-logo { border: none; background: none; }
+  #logoSlot.com-logo { border: none; background: none; filter: drop-shadow(0 8px 20px rgba(0,0,0,.45)); }
+  #subtituloJogo:empty { display: none; }
   #logoSlot img { max-width: 100%; max-height: 100%; object-fit: contain; }
   @keyframes titleIn { from { opacity: 0; transform: translateY(10px); letter-spacing: .06em; } to { opacity: 1; transform: none; letter-spacing: .01em; } }
 
@@ -279,7 +283,7 @@
     font-family: var(--texto); font-weight: 600; font-size: clamp(12px, 1.9cqw, 19px); line-height: 1.3; text-align: left;
     cursor: pointer; transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
   }
-  .opcao:hover, .opcao:focus-visible { transform: translateX(4px); background: var(--argila); color: #fff8e8; border-left-color: #f3c9a7; outline: none; }
+  .opcao:hover, .opcao:focus-visible { transform: translateX(4px); background: var(--argila); color: #fff8e8; border-left-color: #bfe3dc; outline: none; }
   .opcao:active { transform: translateX(2px) scale(.99); }
 
   #objetivos {
@@ -342,8 +346,9 @@
     .titleKicker { font-size: 14px; }
     .titleLine { width: 140px; }
     .titleMain { font-size: 44px; padding: 0 20px; }
+    .titleMain img { width: 78vw; }
     .titleSub { font-size: 12px; padding: 0 24px; line-height: 1.5; }
-    #logoSlot { width: 130px; font-size: 11px; border-radius: 16px; }
+    #logoSlot { width: 150px; font-size: 11px; border-radius: 16px; }
 
     #chip { top: 12px; left: 12px; gap: 8px; padding: 4px 16px 4px 4px; font-size: 15px; }
     #chip img, #chip .emo { width: 36px; height: 36px; }
@@ -450,13 +455,13 @@
     box-shadow: 0 0 0 2px var(--ouro), 0 3px 6px rgba(0,0,0,.2);
   }
   #okBtn, #startBtn {
-    background: linear-gradient(180deg, #cf6a3c 0%, var(--argila) 55%, var(--argila-esc) 100%);
+    background: linear-gradient(180deg, #4a9a92 0%, var(--argila) 55%, var(--argila-esc) 100%);
     box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55);
     text-shadow: 0 1px 0 rgba(0,0,0,.25); animation: pulsa 2.2s ease-in-out infinite;
   }
   #okBtn::before, #startBtn::before { content: "✦ "; } #okBtn::after, #startBtn::after { content: " ✦"; }
   @keyframes pulsa { 0%,100% { box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55); }
-                     50% { box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55), 0 0 22px 4px rgba(243,201,167,.7); } }
+                     50% { box-shadow: 0 0 0 2px #fbe3b0 inset, 0 0 0 4px var(--argila-esc), 0 12px 24px -6px rgba(0,0,0,.55), 0 0 22px 4px rgba(160,215,205,.7); } }
   @media (max-width: 700px) {
     #chip { padding: 4px 18px 4px 4px; gap: 9px; } #chip::before { font-size: 14px; top: -8px; } #chip::after { display: none; }
     #objectiveBox { padding: 30px 16px 22px; }
@@ -468,6 +473,13 @@
   #objectiveGrid .ic { color: var(--tinta); }
   #objectiveGrid .ic .svgi { width: 58%; height: 58%; }
   .emo .svgi { width: 1em; height: 1em; }
+
+#objectiveBox::before,#objectiveBox::after{content:"";font-size:0;width:3.4cqw;height:3.4cqw;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c28a2a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022V8%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M5%2012H2a10%2010%200%200%200%2020%200h-3%22/%3E%3C/svg%3E");text-shadow:none;transform:none}
+#objectiveBox::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c28a2a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%206c.6.5%201.2%201%202.5%201C7%207%207%205%209.5%205c2.6%200%202.4%202%205%202%202.5%200%202.5-2%205-2%201.3%200%201.9.5%202.5%201%22/%3E%3Cpath%20d%3D%22M2%2012c.6.5%201.2%201%202.5%201%202.5%200%202.5-2%205-2%202.6%200%202.4%202%205%202%202.5%200%202.5-2%205-2%201.3%200%201.9.5%202.5%201%22/%3E%3Cpath%20d%3D%22M2%2018c.6.5%201.2%201%202.5%201%202.5%200%202.5-2%205-2%202.6%200%202.4%202%205%202%202.5%200%202.5-2%205-2%201.3%200%201.9.5%202.5%201%22/%3E%3C/svg%3E")}
+#objectiveBox h2::after{content:"";display:block;width:14cqw;height:2.6cqw;margin:.8cqw auto 0;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2062%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c28a2a%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012c4-6%208-6%2012%200s8%206%2012%200%208-6%2012%200%208%206%2012%200%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2212%22%20r%3D%220%22/%3E%3C/svg%3E");font-size:0;letter-spacing:0}
+#chip::before,#chip::after{display:none}
+#okBtn::before,#startBtn::before,#okBtn::after,#startBtn::after{content:none}
+@media (max-width:700px){#objectiveBox::before,#objectiveBox::after{width:26px;height:26px;font-size:0}#objectiveBox h2::after{width:90px;height:20px}}
 </style>
 </head>
 <body>
@@ -529,13 +541,14 @@
 
 var CONFIG = {
   titulo: 'Barco Cheio',
-  subtitulo: 'Gestão costeira · Conferência do Clima da ONU',
-  logo: '',
+  tituloImg: 'assets/logo/titulo_recortado.png',
+  subtitulo: '',
+  logo: 'assets/logo/icone_fundo.png',
   proximaPagina: 'rodada1.html',
 
   fundos: {
     titulo: 'assets/bg/inicial.jpeg',
-    sala:   'assets/bg/bg_petroleo.jpeg'
+    sala:   'assets/bg/bg_mesa_redonda.jpg'
   },
   musica: 'assets/som_oficial.mp3',
   somClick: 'assets/button_click.wav'
@@ -544,10 +557,10 @@ var CONFIG = {
 var PAPEIS = {
   indigena: {
     setor: 'Comunidades tradicionais e povos indígenas', rotulo: 'Povos indígenas',
-    nome: 'TOTO YANOMAMI', cargo: 'liderança e porta-voz',
+    nome: 'TEMÓ YARIPO', cargo: 'liderança e porta-voz',
     icone: 'assets/icon/icon_indigena.png',
     caixa: 'assets/caixa_dialogo/dialogo_indigena.jpeg',
-    retrato: 'assets/personagens/personagem_indigena.png',
+    retrato: 'assets/personagens/indigena.png',
     emoji: 'feather', cor: '#2b6a4c',
     intro: 'Meu povo cuida dessa costa muito antes de existir mapa oficial. Conheço cada baía, cada manguezal e cada época de pesca. Se decidirem a gestão da orla sem a gente, vão errar feio.',
     posicao: 'Obra nenhuma passa aqui sem a nossa escuta. Eu posso dizer não, e vou dizer se o território e a comunidade estiverem em risco.'
@@ -557,13 +570,13 @@ var PAPEIS = {
     nome: 'HELENA LUND', cargo: 'gestora pública da zona costeira',
     icone: 'assets/icon/icon_onu_federal.png',
     caixa: 'assets/caixa_dialogo/dialogo_governo.jpeg',
-    retrato: 'assets/personagens/governo_onu.png',
+    retrato: 'assets/personagens/governo.png',
     emoji: 'globe', cor: '#2a5f8a',
     intro: 'Eu represento o poder público: licenciamento, fiscalização e o orçamento da costa. Mas política pública sem confiança local não sai do papel.',
     posicao: 'Eu cuido do Fundo de Emergência: posso recuperar um ponto de qualquer indicador por rodada. Só que não decido pelo território, só ajudo a segurar a onda.'
   },
   cientista: {
-    setor: 'ONGs e cientistas', rotulo: 'Ciência e ONGs',
+    setor: 'Cientista', rotulo: 'Cientista',
     nome: 'ARIEL DUARTE', cargo: 'pesquisa oceânica',
     icone: 'assets/icon/icon_ong_ciencia.png',
     caixa: 'assets/caixa_dialogo/dialogo_cientista.jpeg',
@@ -628,7 +641,11 @@ var fila = [];
 var reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var digitando = false, timerDigitacao = null, textoAtual = '', aguardandoClique = false;
 
-$('tituloJogo').textContent = CONFIG.titulo;
+if (CONFIG.tituloImg) {
+  var ti = new Image(); ti.alt = CONFIG.titulo;
+  ti.onerror = function () { $('tituloJogo').textContent = CONFIG.titulo; };
+  ti.src = CONFIG.tituloImg; $('tituloJogo').appendChild(ti);
+} else $('tituloJogo').textContent = CONFIG.titulo;
 $('subtituloJogo').textContent = CONFIG.subtitulo;
 if (CONFIG.logo) {
   var lg = new Image(); lg.alt = 'Logo';
@@ -684,6 +701,12 @@ function quem(ref) {
   return ref;
 }
 
+var RET_ALT = { indigena:['indigena.png','personagem_indigena.png'], onu:['governo.png','governo_onu.png','onu.png'], cientista:['cientista.png','personagem_cientista.png'], privado:['setor_privado.png','personagem_setor_privado.png'] };
+function setRet(im, id, falhou) {
+  var l = RET_ALT[id], k = 0;
+  im.onerror = function () { if (++k < l.length) im.src = 'assets/personagens/' + l[k]; else if (falhou) falhou(); };
+  im.src = 'assets/personagens/' + l[0];
+}
 function mostrarCaixa(cfg) {
   stage.style.display = 'none';
   escolhasEl.style.display = 'none';
@@ -707,8 +730,7 @@ function mostrarCaixa(cfg) {
   if (cfg.id) {
     var r = $('retrato');
     r.innerHTML = '';
-    var im = new Image(); im.alt = ''; im.src = PAPEIS[cfg.id].retrato;
-    im.onerror = function () { r.classList.remove('visible'); caixaWrap.classList.remove('com-retrato'); };
+    var im = new Image(); im.alt = ''; setRet(im, cfg.id, function () { r.classList.remove('visible'); caixaWrap.classList.remove('com-retrato'); });
     r.appendChild(im);
     caixaWrap.classList.add('com-retrato');
     requestAnimationFrame(function () { r.classList.add('visible'); });
