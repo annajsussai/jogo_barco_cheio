@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#16271f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo/favicon.png">
 <title>Rodada 2 — Barco Cheio (Pesca e uso do mar)</title>
@@ -195,6 +199,16 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 #glosLista::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid #f3dca8;background:linear-gradient(90deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 1px var(--ouro)}
 #glosLista::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#e6b95a,var(--ouro) 55%,#b8862a)}
 @supports not selector(::-webkit-scrollbar){#glosLista{scrollbar-width:thin;scrollbar-color:var(--argila) rgba(138,74,38,.18)}}
+
+/* ===== Celular: tela cheia, sem moldura nem fundo bege ===== */
+@media (hover:none) and (pointer:coarse){
+  html,body{background:#16271f!important;overflow:hidden}
+  body{position:fixed;inset:0;height:auto!important;min-height:0!important;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
+  #moldura{width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9))!important;max-width:none!important;
+    padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+  #tela{border-radius:0!important}
+}
 </style>
 </head>
 <body>
@@ -247,16 +261,16 @@ var G = {
 };
 var ORDEM = ['indigena','onu','cientista','privado'];
 var PROP = {
-  A:{t:'Ampliar a frota de arrasto', i:'anchor', cor:'#b23a2a', custo:1, bg:'industrial', ef:{eco:3,nat:-3,com:-2,cli:-1}, d:'Mais peixe, rápido e barato. Pesa no fundo do mar e na pesca pequena.'},
-  B:{t:'Área marinha protegida', i:'wave', cor:'#2a5f8a', custo:4, bg:'protegida', ef:{nat:3,cli:1,eco:-1,com:-1}, d:'Recupera o estoque, mas é cara de fiscalizar e fecha áreas onde se pesca hoje.'},
-  C:{t:'Acordo de pesca com a comunidade', i:'badge', cor:'#2f6b4f', custo:3, bg:'artesanal', ef:{com:3,nat:2,eco:-1}, d:'Devagar, com defeso e regras feitas junto com quem pesca.'}
+  A:{t:'Ampliar a frota de arrasto', i:'anchor', cor:'#b23a2a', custo:1, bg:'industrial', ef:{eco:3,nat:-3,com:-2,cli:-1}, d:'Mais peixe, rápido e barato. Pesa no mar e na pesca pequena.'},
+  B:{t:'Área marinha protegida', i:'wave', cor:'#2a5f8a', custo:4, bg:'protegida', ef:{nat:3,cli:1,eco:-1,com:-1}, d:'Recupera o estoque, mas é cara e fecha áreas de pesca.'},
+  C:{t:'Acordo de pesca com a comunidade', i:'badge', cor:'#2f6b4f', custo:3, bg:'artesanal', ef:{com:3,nat:2,eco:-1}, d:'Devagar, com defeso e regras feitas com quem pesca.'}
 };
 var SA = 'Sem o aval dos povos indígenas, a comunidade reage: conflito pelo acesso ao mar.';
 var ROLE = {
   indigena:{abertura:'O mar em frente à aldeia já não dá o que dava. Os barcos grandes chegam, os pequenos voltam leves. Quatro grupos, uma mesa e uma decisão sobre quem pesca, quanto e onde.', entrega:'Toque para dar o aval', previsao:'Nosso povo já sabia: o peixe some quando se tira demais.', pref:'C', dica:'Seu povo pesca para viver e cuida do que pesca. O acordo com a comunidade é o que mais combina com o seu território.', ressalva:'Propus, mas isso fere o meu território.',
     evento:{A:'O arrasto levou o que a gente deixava crescer. Agora a rede volta vazia.', B:'A área protegida ajudou o peixe, mas ninguém perguntou onde a gente pesca.', C:'Respeitar o defeso valeu a pena. O peixe voltou pra perto da aldeia.'}, semAval:SA, semAvalEu:'Você propôs contra o próprio território, e a comunidade cobra uma explicação.',
     fim:{3:'O mar rendeu e o território foi ouvido. A sua palavra pesou na mesa.',2:'O mar aguentou, mas a pesca da comunidade sentiu. Da próxima vez, a escuta vem antes.',1:'O barco flutua, mas a comunidade pagou caro. Vai ser preciso falar mais alto.',0:'O território não aguentou o peso das decisões.'}},
-  onu:{abertura:'Na sua mesa estão o pedido da frota industrial, o dos pescadores e o estudo da área protegida. Fiscalizar o mar custa caro e a licença precisa fechar na lei. Quatro grupos, uma mesa e uma decisão.', entrega:'Toque para liberar o fundo', previsao:'Sem número de estoque eu não consigo licenciar nem fiscalizar.', pref:'B', dica:'Você responde pelo ordenamento pesqueiro. A área protegida cabe na lei e na meta, mas a fiscalização é cara.', ressalva:'Propus, mesmo com ressalvas.',
+  onu:{abertura:'Na sua mesa estão o pedido da frota industrial, o dos pescadores e o estudo da área protegida. Fiscalizar o mar custa caro. Quatro grupos, uma mesa e uma decisão.', entrega:'Toque para liberar o fundo', previsao:'Sem número de estoque eu não consigo licenciar nem fiscalizar.', pref:'B', dica:'Você responde pelo ordenamento pesqueiro. A área protegida cabe na lei e na meta, mas a fiscalização é cara.', ressalva:'Propus, mesmo com ressalvas.',
     evento:{A:'A licença saiu e a fiscalização não deu conta. A conta chega no orçamento público.', B:'A área foi demarcada e a fiscalização funcionou. Custou caro, mas segurou.', C:'Acordo de pesca com a comunidade: pouca despesa e pouca fiscalização. É raro sair tão barato.'}, semAval:SA, semAvalEu:'',
     fim:{3:'O mar rendeu e a fiscalização funcionou. Política pública com confiança local funciona.',2:'O mar aguentou, mas o orçamento sentiu. A próxima rodada vai pedir mais cuidado.',1:'O barco flutua, por pouco. A fiscalização vai precisar render mais.',0:'O orçamento não segurou. É hora de refazer a conta.'}},
   cientista:{abertura:'Você revisa as capturas dos últimos anos: o estoque cai e a frota cresce. Os dados estão prontos, falta a mesa decidir olhando pra eles. Quatro grupos, uma mesa e uma decisão.', entrega:'Toque para entregar os dados', previsao:'Cruzei captura e estoque, ano a ano.', pref:'B', dica:'Os dados mostram o estoque se recuperando dentro de áreas protegidas. É a proposta que os números sustentam.', ressalva:'Propus, mesmo contra o que os dados indicam.',
@@ -272,19 +286,6 @@ try { var _i=JSON.parse(sessionStorage.getItem('cop31_ind')); if(_i&&_i.nat!=nul
 IND0=JSON.parse(JSON.stringify(ind)); CAP0=cap;
 if(!G[papel]) papel = 'privado';
 var R = ROLE[papel];
-var FONTE = 'Fontes: Oceana, Auditoria da Pesca Brasil 2024; COP31 (Antália, 2026) via Carbon Brief e Dialogue Earth';
-var FATO_ABERTURA = {
-  cientista:'Na COP31, em Antália, o oceano entrou no centro da pauta do clima. No Brasil, só 53% dos estoques pesqueiros têm status conhecido, e 68% desses já estão sobrepescados.',
-  onu:'A COP31 pede que os países ponham ação pelo oceano nos planos climáticos nacionais. Aqui, o orçamento da gestão pesqueira subiu 85% em 2024, mas a projeção seguinte cai 22%.',
-  privado:'O compromisso de oceanos da COP31 cita a pesca sustentável como ação climática, mas lembra que pouco financiamento climático chega ao oceano. Aqui, só 6% das pescarias têm monitoramento a bordo.',
-  indigena:'A COP31 liga a saúde do oceano ao sustento das comunidades costeiras. Aqui, só 6% dos estoques têm limite de captura e os comitês de gestão, 100% ativos, são o espaço para ser ouvido.'
-};
-var FATO_PROP = {
-  A:'COP31: a pesca sustentável é tratada como ação climática. Aqui, 68% dos estoques conhecidos estão sobrepescados e só 6% têm limite de captura. Ampliar o arrasto vai no sentido contrário.',
-  B:'COP31: o oceano apareceu 19 vezes no pacote final, que acabou rejeitado. Proteger exige fiscalizar, e só 6% das pescarias brasileiras têm monitoramento a bordo.',
-  C:'COP31: a ação pelo oceano é ligada ao sustento de quem vive dele. Aqui, os comitês de gestão estão 100% ativos, mas só 8% dos estoques têm plano de gestão atualizado.'
-};
-R.abertura += ' Dado real: ' + FATO_ABERTURA[papel];
 var $ = function(i){return document.getElementById(i)}, palco = $('palco');
 function quem(id, txt){ return '<b class="quem" style="color:'+G[id].cor+'">'+G[id].quem+'</b><span style="display:inline-block;width:.4em"></span><em>“'+txt+'”</em>'; }
 
@@ -363,7 +364,7 @@ function narra(txt, cb){ tela(''); dialogo([{txt:plain(txt)}],cb); }
 
 function abertura(){
   fundo('industrial'); hud();
-  tela('<h2 class="titulo">Rodada 2 · Pesca e uso do mar</h2><p class="sub">Produzir mais ou conservar? E quem decide o que sai do mar? Na COP31, o oceano entrou na pauta do clima.</p>');
+  tela('<h2 class="titulo">Rodada 2 · Pesca e uso do mar</h2><p class="sub">Produzir mais ou conservar? Quem decide o que sai do mar?</p>');
   dialogo([{txt:'“'+R.abertura+'”'}], contribuir);
 }
 
@@ -387,7 +388,7 @@ function contribuir(){
 
 function previsao(){
   fundo('mesa');
-  var txt = 'O estoque de pescada vem caindo safra após safra. Se o arrasto crescer, cai mais. Área protegida e acordo de pesca recuperam o peixe, mas levam tempo. Decidam sabendo disso.';
+  var txt = 'O estoque de pescada cai a cada safra. Se o arrasto crescer, cai mais. Área protegida e acordo de pesca recuperam o peixe, mas levam tempo.';
   var f = [{id:'cientista', t:(papel==='cientista'?R.previsao+' ':'')+txt}];
   if(papel!=='cientista') f.push({id:papel, t:R.previsao});
   cena('', f, debateLimpa);
@@ -398,19 +399,18 @@ function debateLimpa(){
   cena('<em>“A frota industrial pede para ampliar. A mesa quer saber se mais barco significa mais peixe.”</em>', [
     {id:'privado', t:'Mais barco, mais produção e mais emprego no porto. A conta fecha.'},
     {id:'indigena', t:'Emprego pra quem? O barco grande leva o peixe que a comunidade pescava perto de casa.'},
-    {id:'cientista', t:'Os dados vão pelo mesmo caminho: o estoque cai a cada safra. Pescar mais hoje é pescar menos amanhã.'},
-    {id:'cientista', t:'O arrasto ainda raspa o fundo e leva espécies que ninguém queria pegar.'},
-    {id:'onu', t:'Parar na época da reprodução, o defeso, custa hoje e garante a safra seguinte. Isso precisa entrar na conta da licença.'},
-    {id:'indigena', t:'Quem pesca precisa ser ouvido antes de qualquer regra. Senão a regra vira só mais uma proibição.'}
+    {id:'cientista', t:'O estoque cai a cada safra. Pescar mais hoje é pescar menos amanhã.'},
+    {id:'onu', t:'Parar na época da reprodução, o defeso, custa hoje e garante a safra seguinte.'},
+    {id:'indigena', t:'Quem pesca precisa ser ouvido antes de qualquer regra.'}
   ], pontosLimpa);
 }
 
 function pontosLimpa(){
   var itens = [
-    {i:'chart', t:'Sobrepesca', d:'Tirar mais do que o estoque repõe faz a pesca cair nos anos seguintes.'},
-    {i:'anchor', t:'Arrasto', d:'Redes pesadas raspam o fundo e levam espécies que ninguém queria pegar.'},
-    {i:'home', t:'Emprego', d:'Um barco grande emprega pouco e leva o peixe da pesca da comunidade.'},
-    {i:'clock', t:'Defeso', d:'Parar na época da reprodução custa hoje e garante a safra de amanhã.'}
+    {i:'chart', t:'Sobrepesca', d:'Tirar mais peixe do que o mar repõe.'},
+    {i:'anchor', t:'Arrasto', d:'Redes pesadas que raspam o fundo do mar.'},
+    {i:'home', t:'Emprego', d:'Barco grande emprega pouco e leva o peixe da comunidade.'},
+    {i:'clock', t:'Defeso', d:'Pausa na reprodução: custa hoje, garante a safra de amanhã.'}
   ];
   var h = '<h2 class="titulo">Pescar mais hoje pode ser pescar menos amanhã</h2><div class="cards">';
   itens.forEach(function(x){
@@ -472,11 +472,11 @@ function aprovar(){
 
 function evento(){
   var ef, tx;
-  if(escolha==='A'){ ef={nat:-2,com:-2}; tx='A frota de arrasto lotou o porto. Na safra seguinte o peixe sumiu e os barcos pequenos voltaram quase vazios.'; }
-  else if(escolha==='B'){ ef={eco:-1,com:-1}; tx='A área protegida deu certo para o peixe, mas parte dos pescadores reclamou do fechamento e a fiscalização apertou.'; }
-  else { ef={nat:1}; tx='O defeso foi respeitado e a safra seguinte veio maior. O acordo funcionou.'; }
+  if(escolha==='A'){ ef={nat:-2,com:-2}; tx='A frota de arrasto lotou o porto. Na safra seguinte o peixe sumiu e os barcos pequenos voltaram vazios.'; }
+  else if(escolha==='B'){ ef={eco:-1,com:-1}; tx='A área protegida ajudou o peixe, mas parte dos pescadores reclamou do fechamento.'; }
+  else { ef={nat:1}; tx='O defeso foi respeitado e a safra seguinte veio maior.'; }
   fundo(PROP[escolha].bg); mudar(ef);
-  cena('<em>“'+tx+'”</em><br><small><b>Auditoria da Pesca 2024:</b> '+FATO_PROP[escolha]+'</small>', [{id:papel, t:R.evento[escolha]}], fundoEmergencia);
+  cena('<em>“'+tx+'”</em>', [{id:papel, t:R.evento[escolha]}], fundoEmergencia);
 }
 
 function fundoEmergencia(){
@@ -495,7 +495,7 @@ function resumo(){
   try { sessionStorage.setItem('cop31_ind', JSON.stringify(ind)); sessionStorage.setItem('cop31_cap', cap); sessionStorage.setItem('cop31_r2', escolha); } catch(e){}
   var tx = R.fim[est];
   var st = perdeu ? I('droplet',true) : [1,2,3].map(function(n){ return '<span class="'+(n<=est?'':'vazia')+'">'+I('star',true)+'</span>'; }).join('');
-  tela('<h2 class="titulo">'+(perdeu?'O barco furou':'Fim da Rodada 2')+'</h2><div class="estrelas">'+st+'</div><div class="perg"><em>'+tx+'</em><br>'+(perdeu?'Quer tentar de novo?<br>':'')+'<small>Você sabia? A COP31 acabou sem acordo final: divergências sobre combustíveis fósseis e finanças derrubaram o pacote, que tinha trechos fortes sobre o oceano. Ou seja, o mar depende de cada país agir. O Brasil de 2020 a 2024: monitoramento a bordo 0% → 6%; comitês de gestão inoperantes → 100% ativos; ordenamento das pescarias parado em 50%. A mascote da COP31 era uma tartaruga-cabeçuda, e só 12% das pescarias brasileiras são obrigadas a reduzir captura incidental. ('+FONTE+')</small><br>'+I('coin')+' Capital que sobrou: <b>'+cap+'</b>'+(perdeu?'':' (vai com você pra Rodada 3)')+'</div><button class="btn" id="nb">'+(perdeu?'Tentar de novo':'Rodada 3')+'</button>');
+  tela('<h2 class="titulo">'+(perdeu?'O barco furou':'Fim da Rodada 2')+'</h2><div class="estrelas">'+st+'</div><div class="perg"><em>'+tx+'</em><br>'+(perdeu?'Quer tentar de novo?<br>':'')+'<small>Você sabia? A COP31 acabou sem acordo final, então o mar depende de cada país agir.</small><br>'+I('coin')+' Capital que sobrou: <b>'+cap+'</b>'+(perdeu?'':' (vai com você pra Rodada 3)')+'</div><button class="btn" id="nb">'+(perdeu?'Tentar de novo':'Rodada 3')+'</button>');
   $('nb').onclick = function(){
     if(!perdeu){ location.href = PROXIMA; return; }
     ind = JSON.parse(JSON.stringify(IND0)); cap = CAP0; escolha = null; votos = {};
@@ -610,6 +610,18 @@ abertura();
 })();
 </script>
 
+<script>
+/* Celular: no primeiro toque, pede tela cheia (Android/Chrome) e trava na horizontal */
+(function(){
+  if(!(window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches)) return;
+  function entrar(){
+    var el=document.documentElement, f=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!f||document.fullscreenElement||document.webkitFullscreenElement) return;
+    try{ var p=f.call(el,{navigationUI:'hide'}); if(p&&p.then) p.then(function(){ try{screen.orientation.lock('landscape').catch(function(){});}catch(e){} }).catch(function(){}); }catch(e){}
+  }
+  document.addEventListener('click',entrar,{once:true});
+})();
+</script>
 <div id="girar" role="alert" aria-live="polite">
   <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
   <div class="tel" aria-hidden="true"></div>
