@@ -3,19 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Rodada 1 — Barco Cheio (Energia na costa)</title>
+<link rel="icon" type="image/png" href="assets/logo/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo/favicon.png">
+<title>Rodada 1 — Barco Cheio (Transição Energética)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Lora:wght@500;600&family=Inter:wght@600;700&display=swap">
 <style>
-:root{--tinta:#3a2417;--areia:#f1e6cf;--argila:#b4532a;--argila-esc:#8f3f1d;--folha:#2f6b4f;--ouro:#d9a441;--ruim:#b23a2a;--bom:#2f6b4f;
+:root{--tinta:#3a2417;--areia:#f1e6cf;--argila:#2f7f79;--argila-esc:#1f5c58;--folha:#2f6b4f;--ouro:#d9a441;--ruim:#b23a2a;--bom:#2f6b4f;
 --serif:'Fraunces',Georgia,serif;--texto:'Lora',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
 body{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:clamp(6px,2vw,28px);overflow:hidden;background:#ebdfc4;font-family:var(--texto);user-select:none;-webkit-font-smoothing:antialiased}
 #moldura{width:100%;max-width:1040px;padding:7px;background:linear-gradient(145deg,#fbf4e3,#e8d9b8);border-radius:20px;box-shadow:0 24px 60px -18px rgba(58,36,23,.45)}
 #tela{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;border-radius:14px;color:var(--areia);background:#16271f}
-#bg{position:absolute;inset:0;background:center/cover;filter:saturate(.75) sepia(.25) brightness(.7);transform:scale(1.04);transition:opacity .6s}
-#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,26,20,.1) 30%,rgba(12,26,20,.65) 100%)}
+#bg{position:absolute;inset:0;background:center/cover;filter:saturate(.85) brightness(.78);transform:scale(1.04);transition:opacity .6s}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,26,20,0) 40%,rgba(12,26,20,.45) 100%)}
 
 #hud{position:absolute;z-index:5;top:2cqw;left:2cqw;right:2cqw;display:flex;justify-content:space-between;align-items:flex-start;gap:1.5cqw}
 #chip{--cor:var(--argila);position:relative;display:flex;align-items:center;gap:1cqw;padding:.45cqw 2cqw .45cqw .45cqw;border-radius:999px;color:var(--tinta);font-family:var(--serif);font-weight:600;font-size:clamp(11px,1.7cqw,18px);line-height:1.1;background:linear-gradient(135deg,#fffaf0,#f6dcb4);border:2px solid var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 0 0 4.5px color-mix(in srgb,var(--cor) 55%,var(--ouro)),0 8px 18px -4px rgba(0,0,0,.45)}
@@ -40,7 +42,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh;pa
 .perg .quem{font-style:normal;font-weight:700;font-family:var(--ui);font-size:.82em}
 .perg .sep{display:block;height:.9cqw}
 .perg em{font-style:italic}
-.btn{padding:1.2cqw 3.2cqw;border:none;border-radius:999px;cursor:pointer;color:#fff8e8;font:700 clamp(10px,1.4cqw,15px) var(--ui);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,#cf6a3c,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 10px 22px -6px rgba(0,0,0,.55);transition:transform .15s}
+.btn{padding:1.2cqw 3.2cqw;border:none;border-radius:999px;cursor:pointer;color:#fff8e8;font:700 clamp(10px,1.4cqw,15px) var(--ui);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 10px 22px -6px rgba(0,0,0,.55);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.45;pointer-events:none}.btn.leve{background:rgba(247,239,220,.92);color:var(--tinta);box-shadow:0 0 0 2px var(--ouro) inset,0 8px 18px -6px rgba(0,0,0,.5)}
 .cards{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap;width:100%}
 .card{width:clamp(110px,21cqw,215px);padding:1.2cqw 1.1cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;text-align:center;color:var(--tinta);border-radius:20px;cursor:pointer;font-family:var(--texto);background:linear-gradient(160deg,#fffaf0,#f6e1b8);border:2.5px solid rgba(138,74,38,.45);box-shadow:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s,opacity .4s}
@@ -53,7 +55,7 @@ button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-
 .voto{position:absolute;top:-1.2cqw;right:-.8cqw;width:clamp(20px,3.2cqw,34px);height:clamp(20px,3.2cqw,34px);display:grid;place-items:center;border-radius:50%;color:#fff;font-size:clamp(12px,1.9cqw,20px);box-shadow:0 0 0 2px #fff8e8,0 3px 6px rgba(0,0,0,.4)}.voto.sim{background:var(--bom)}.voto.nao{background:var(--ruim)}
 .fala{font-style:italic;color:var(--tinta)}
 .estrelas{display:flex;gap:1cqw;justify-content:center;color:var(--ouro);font-size:clamp(24px,5cqw,52px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}.estrelas .vazia{opacity:.3}
-@media(max-width:700px){body{padding:0;align-items:stretch}#moldura{max-width:none;border-radius:0;display:flex;padding:4px}#tela{aspect-ratio:auto;height:calc(100dvh - 8px);min-height:560px;border-radius:12px;flex:1}
+@media (max-width:700px),(orientation:portrait) and (max-width:1100px){body{padding:0;align-items:stretch}#moldura{max-width:none;border-radius:0;display:flex;padding:4px}#tela{aspect-ratio:auto;height:calc(100dvh - 8px);min-height:560px;border-radius:12px;flex:1}
 #hud{flex-direction:column;top:10px;left:10px;right:10px}#chip{font-size:14px}#chip img{width:34px;height:34px}#inds{width:100%;gap:5px}.ind{min-width:0;font-size:11px;padding:4px 8px}.ind .barra{height:6px}
 #pool{left:10px;top:150px;font-size:12px}#palco{inset:190px 10px 10px;justify-content:flex-start}.titulo{font-size:20px}.sub{font-size:14px}.perg{padding:18px 20px;font-size:16px}.card{width:46%;padding:10px;gap:5px}.card h3{font-size:15px}.card p{font-size:12px}.ef{font-size:11px}.btn{padding:14px 26px;font-size:13px;min-height:46px}}
 
@@ -65,6 +67,84 @@ button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-
 .tag{display:inline-flex;align-items:center;gap:.35em;padding:.15cqw .9cqw;border-radius:9px;background:var(--ouro);color:var(--tinta);font:700 clamp(8px,1.1cqw,12px) var(--ui)}
 .card.fit{border-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro),0 12px 24px -8px rgba(0,0,0,.55)}
 .btn .svgi{margin-right:.5em}
+
+.dlg{display:flex;flex-direction:column;gap:1.4cqw;width:min(94%,780px)}
+.fl{display:flex;align-items:flex-end;gap:2cqw}.fl.dir{flex-direction:row-reverse}
+.ret{flex:none;height:15cqw;max-width:14cqw;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.bal{position:relative;flex:1;padding:1.5cqw 2.2cqw;border-radius:22px;color:var(--tinta);text-align:left;font-size:clamp(11px,1.75cqw,19px);line-height:1.4;cursor:pointer;background:linear-gradient(160deg,#fdeccb,#f6d9a8);border:3px solid #8a4a26;box-shadow:0 0 0 3px #fbf0d6,0 0 0 5px var(--ouro),0 14px 28px -8px rgba(0,0,0,.6)}
+.bal::after{content:"";position:absolute;bottom:2.4cqw;left:-1.1cqw;width:1.6cqw;height:1.6cqw;background:#f6d9a8;border-left:3px solid #8a4a26;border-bottom:3px solid #8a4a26;transform:rotate(45deg)}
+.fl.dir .bal::after{left:auto;right:-1.1cqw;border:0;border-right:3px solid #8a4a26;border-top:3px solid #8a4a26}
+.bal .nm{display:block;margin-bottom:.3em;font:700 .75em var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cor)}
+.perg.narr{padding:1.1cqw 3cqw;font-size:clamp(11px,1.6cqw,17px)}
+#logo{position:absolute;z-index:5;right:2cqw;bottom:2cqw;width:6.5cqw;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+@media (max-width:700px),(orientation:portrait) and (max-width:1100px){.ret{height:84px;max-width:80px}.bal{padding:12px 14px;font-size:14px}#logo{width:48px}}
+
+:root{--raio-caixa:clamp(18px,3.4cqw,34px);--dlg-pad-top:13%;--dlg-pad-right:10%;--dlg-pad-bottom:15%;--dlg-pad-left:9%}
+#rWrap{position:absolute;left:0;right:0;bottom:3.5%;z-index:6;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#rWrap.vis{opacity:1;pointer-events:auto}
+#rWrap.comret{padding-left:24%;padding-right:2%}
+#rCx{position:relative;width:min(94%,740px);min-height:clamp(88px,24%,170px);display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+#rCx.narrador{padding:2cqw 6cqw 2cqw 3cqw;background:rgba(16,32,24,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(241,230,207,.28);border-radius:var(--raio-caixa);box-shadow:0 14px 34px -8px rgba(0,0,0,.55);text-align:center;align-items:center}
+#rCx.classe{aspect-ratio:3/1;background-size:100% 100%;background-repeat:no-repeat;background-position:center;padding:var(--dlg-pad-top) var(--dlg-pad-right) var(--dlg-pad-bottom) var(--dlg-pad-left);background-color:rgba(247,239,220,.96);border:3px solid color-mix(in srgb,var(--cor) 70%,#3a2417);border-radius:var(--raio-caixa);overflow:hidden;box-shadow:0 12px 26px -8px rgba(0,0,0,.55)}
+#rRet{position:absolute;left:1.5%;bottom:0;height:68%;width:24%;z-index:6;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;pointer-events:none}
+#rRet.vis{opacity:1;transform:none}
+#rRet img{max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#rNome{display:none;font:700 clamp(8px,1.15cqw,12px) var(--ui);letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:var(--cor);margin-bottom:.5cqw}
+#rCx.classe #rNome{display:block}#rNome .cargo{color:rgba(58,36,23,.62);font-weight:600;letter-spacing:.1em}
+#rTxt{font-size:clamp(13px,2cqw,21px);line-height:1.38;color:var(--areia);text-wrap:pretty}
+#rCx.narrador #rTxt{font-style:italic}
+#rCx.classe #rTxt{text-align:left;color:var(--tinta);font-weight:500;font-size:clamp(12px,1.9cqw,20px);line-height:1.34}
+#rTxt .cursor{display:inline-block;width:.5ch;margin-left:2px;color:var(--argila);animation:blink .9s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#rAdv{position:absolute;right:2.4cqw;bottom:1.6cqw;width:clamp(22px,3.2cqw,32px);height:clamp(22px,3.2cqw,32px);padding:0;border-radius:50%;border:none;background:var(--argila);color:#fff8e8;font:700 clamp(11px,1.6cqw,16px) var(--ui);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+#rCx.classe #rAdv{right:3.4%;bottom:auto;top:44%}
+@media (max-width:700px),(orientation:portrait) and (max-width:1100px){#rWrap{bottom:10px;padding:0 10px!important}#rCx{width:100%}#rCx.classe{aspect-ratio:auto;min-height:200px;background-size:cover;padding:30px 52px 24px 24px;justify-content:flex-start}#rTxt,#rCx.classe #rTxt{font-size:16px}#rRet{left:4%;bottom:260px;height:36%;width:44%}#rAdv,#rCx.classe #rAdv{width:44px;height:44px;right:10px;bottom:10px;top:auto}}
+
+/* ===== Responsivo: celular, tablet e PC ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(6px,2vw,28px),env(safe-area-inset-right));padding-top:max(clamp(6px,2vw,28px),env(safe-area-inset-top));padding-bottom:max(clamp(6px,2vw,28px),env(safe-area-inset-bottom));touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+/* Paisagem: o quadro 16:9 sempre cabe inteiro na altura da tela */
+@media (min-width:701px) and (orientation:landscape),(min-width:1101px){
+  #moldura{width:min(100%,1040px,calc((100vh - 24px) * 16 / 9 + 14px));width:min(100%,1040px,calc((100dvh - 24px) * 16 / 9 + 14px));max-width:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  body{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  #moldura{width:min(100%,calc((100vh - 8px) * 16 / 9 + 10px));width:min(100%,calc((100dvh - 8px) * 16 / 9 + 10px));padding:3px}
+}
+/* Retrato (celular e tablet em pe): tela cheia, empilhado */
+@media (max-width:700px),(orientation:portrait) and (max-width:1100px){
+  body{padding:0;align-items:stretch}
+  #moldura{width:100%;max-width:none;display:flex}
+}
+@media (min-width:701px) and (orientation:portrait) and (max-width:1100px){
+  #moldura{max-width:900px;margin:0 auto;border-radius:0}
+}
+/* Toque: sem hover preso e alvos de toque confortaveis */
+@media (hover:none) and (pointer:coarse){
+  .papel:hover,.opcao:hover,button.card:hover:not([disabled]),.btn:hover,#okBtn:hover,#startBtn:hover,#advanceBtn:hover,#objectiveGrid p:hover{transform:none}
+  .papel:hover{border-color:rgba(58,36,23,.16);background:rgba(247,239,220,.93);box-shadow:0 10px 24px -6px rgba(0,0,0,.5)}
+  .opcao:hover{background:rgba(247,239,220,.96);color:var(--tinta);border-left-color:var(--argila)}
+  .opcao:active{background:var(--argila);color:#fff8e8}
+  #advanceBtn,#rAdv{min-width:40px;min-height:40px}
+  .opcao,.btn,#okBtn,#startBtn{min-height:44px}
+}
+
+
+/* ===== Padronização: tudo no estilo da tela "Energia limpa não é tão limpa assim" ===== */
+:root{--papel:linear-gradient(160deg,#fffaf0,#f6e1b8);--borda:2.5px solid rgba(138,74,38,.45);--sombra:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55)}
+#vig{background:linear-gradient(180deg,rgba(12,26,20,.4),rgba(12,26,20,0) 30%,rgba(12,26,20,0) 60%,rgba(12,26,20,.35))}
+.titulo{text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.perg,#rCx.narrador{background:var(--papel);border:var(--borda);box-shadow:var(--sombra);color:var(--tinta);border-radius:20px}
+.perg{padding:1.6cqw 3.5cqw 1.6cqw 3cqw;text-align:center}
+#rCx.narrador{background-color:#f6e1b8!important;background-image:var(--papel)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#rCx.narrador #rTxt{color:var(--tinta)}
+#pool{background:rgba(247,239,220,.94);color:var(--tinta);border:2px solid rgba(217,164,65,.8);border-radius:12px;box-shadow:0 5px 12px -4px rgba(0,0,0,.5)}
+.ind.baixo{animation:none;border-color:var(--ruim)}
+.cards{align-items:stretch}
+.card{position:relative}
+.card .em{color:var(--argila)}
+.card .efs{margin-top:auto}
+button.card:hover:not([disabled]){transform:translateY(-5px)}
+.card.cheio{box-shadow:0 0 0 3px var(--cor),0 12px 24px -8px rgba(0,0,0,.55)}
 </style>
 </head>
 <body>
@@ -72,6 +152,9 @@ button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-
   <div id="bg"></div><div id="vig"></div>
   <div id="hud"><div id="chip"></div><div id="inds"></div></div>
   <div id="pool"></div>
+  <div id="rRet"></div>
+  <div id="rWrap"><div id="rCx" class="narrador"><div id="rNome"></div><div id="rTxt" aria-live="polite"></div><button id="rAdv" type="button" aria-label="Avançar texto">&raquo;</button></div></div>
+  <img id="logo" src="assets/logo/icone_fundo.png" alt="Barco Cheio">
   <div id="palco"></div>
 </div></div>
 <script>
@@ -92,23 +175,28 @@ var ICO = {
   sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  mountain:'<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+  alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>',
   star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
 };
 function I(n, fill){ return '<svg class="svgi" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'; }
 
 var PROXIMA = 'rodada2.html';
-var FUNDOS = { petroleo:'assets/bg/bg_petroleo.jpeg', eolico:'assets/bg/bg_eolico.jpeg', mangue:'assets/bg/bg_mangue.jpeg' };
+var FUNDOS = { mesa:'assets/bg/bg_mesa_redonda.jpg', petroleo:'assets/bg/bg_petroleo.jpeg', eolico:'assets/bg/bg_eolico.jpeg', mangue:'assets/bg/bg_mangue.jpeg' };
 var IND = { nat:{n:'Natureza',i:'leaf'}, eco:{n:'Economia local',i:'anchor'}, com:{n:'Comunidade',i:'home'}, cli:{n:'Clima',i:'sun'} };
 var G = {
-  indigena:{n:'Povos indígenas', ic:'assets/icon/icon_indigena.png', cor:'#2b6a4c', quem:'Toto', voto:{A:0,B:0,C:1}, rec:I('badge')+' Aval comunitário', sim:'Conta com a gente.', nao:'Sem escuta, sem aval.'},
-  onu:{n:'Governo', ic:'assets/icon/icon_onu_federal.png', cor:'#2a5f8a', quem:'Helena', voto:{A:1,B:1,C:1}, rec:I('lifebuoy')+' Fundo de Emergência +'+I('coin')+'1', sim:'Dá pra tocar no orçamento.', nao:'Não fecha na lei.'},
-  cientista:{n:'Ciência e ONGs', ic:'assets/icon/icon_ong_ciencia.png', cor:'#0e7173', quem:'Ariel', voto:{A:0,B:1,C:1}, rec:I('chart')+' Dados e previsão', sim:'Os dados apoiam.', nao:'Os números dizem que não.'},
-  privado:{n:'Setor privado', ic:'assets/icon/icon_setor_privado.png', cor:'#b0446a', quem:'Isadora', voto:{A:1,B:1,C:0}, rec:I('coin')+' Capital +3', sim:'Posso colocar capital nisso.', nao:'Não vejo retorno.'}
+  indigena:{ret:'assets/personagens/indigena.png', n:'Povos indígenas', ic:'assets/icon/icon_indigena.png', cor:'#2b6a4c', quem:'Temó', voto:{A:0,B:0,C:1}, rec:I('badge')+' Aval comunitário', sim:'Conta com a gente.', nao:'Sem escuta, sem aval.'},
+  onu:{ret:'assets/personagens/governo.png', n:'Governo', ic:'assets/icon/icon_onu_federal.png', cor:'#2a5f8a', quem:'Helena', voto:{A:1,B:1,C:1}, rec:I('lifebuoy')+' Fundo de Emergência +'+I('coin')+'1', sim:'Dá pra tocar no orçamento.', nao:'Não fecha na lei.'},
+  cientista:{ret:'assets/personagens/cientista.png', n:'Cientista', ic:'assets/icon/icon_ong_ciencia.png', cor:'#0e7173', quem:'Ariel', voto:{A:0,B:1,C:1}, rec:I('chart')+' Dados e previsão', sim:'Os dados apoiam.', nao:'Os números dizem que não.'},
+  privado:{ret:'assets/personagens/setor_privado.png', n:'Setor privado', ic:'assets/icon/icon_setor_privado.png', cor:'#b0446a', quem:'Isadora', voto:{A:1,B:1,C:0}, rec:I('coin')+' Capital +3', sim:'Posso colocar capital nisso.', nao:'Não vejo retorno.'}
 };
 var ORDEM = ['indigena','onu','cientista','privado'];
 var PROP = {
   A:{t:'Ampliar o terminal de petróleo', i:'fuel', cor:'#b23a2a', custo:1, bg:'petroleo', ef:{eco:3,nat:-3,cli:-2,com:-1}, d:'Barato e rápido. Pesa no mar.'},
-  B:{t:'Parque eólico offshore', i:'wind', cor:'#2a5f8a', custo:4, bg:'eolico', ef:{cli:3,eco:1,nat:-1,com:-1}, d:'Energia limpa, mas caro e perto da pesca.'},
+  B:{t:'Parque eólico offshore', i:'wind', cor:'#2a5f8a', custo:4, bg:'eolico', ef:{cli:3,eco:1,nat:-1,com:-1}, d:'Menos carbono ao operar, mas caro, perto da pesca e com custos escondidos.'},
   C:{t:'Energia comunitária + mangue', i:'sprout', cor:'#2f6b4f', custo:3, bg:'mangue', ef:{com:3,nat:2,cli:1,eco:-1}, d:'Devagar, e fortalece quem vive aqui.'}
 };
 
@@ -182,18 +270,69 @@ function pool(){ var p=$('pool'); p.style.display='flex'; p.innerHTML='<span>'+I
 function fundo(k){ $('bg').style.backgroundImage="url('"+FUNDOS[k]+"')"; }
 function tela(html){ palco.innerHTML=html; Array.prototype.forEach.call(palco.children,function(c){c.classList.add('fade')}); }
 function efs(ef){ return Object.keys(ef).map(function(k){return '<span class="ef '+(ef[k]>0?'mais':'menos')+'">'+I(IND[k].i)+(ef[k]>0?'+':'')+ef[k]+'</span>';}).join(''); }
-function narra(txt, cb, rot){
-  tela('<div class="perg" id="np">'+txt+'</div><button class="btn" id="nb">'+(rot||'Continuar')+'</button>');
-  var usado=false, go=function(){ if(usado) return; usado=true; cb(); }; $('nb').onclick=go; $('np').onclick=go;
+
+var CX = {
+  indigena:{nome:'TEMÓ YARIPO',cargo:'liderança e porta-voz',caixa:'assets/caixa_dialogo/dialogo_indigena.jpeg'},
+  onu:{nome:'HELENA LUND',cargo:'gestora pública da zona costeira',caixa:'assets/caixa_dialogo/dialogo_governo.jpeg'},
+  cientista:{nome:'ARIEL DUARTE',cargo:'pesquisa oceânica',caixa:'assets/caixa_dialogo/dialogo_cientista.jpeg'},
+  privado:{nome:'ISADORA NOGUEIRA',cargo:'diretora de inovação',caixa:'assets/caixa_dialogo/dialogo_setor_privado.jpeg'}
+};
+function plain(s){ var d=document.createElement('div'); d.innerHTML=s; return d.textContent; }
+var rWrap=$('rWrap'), rCx=$('rCx'), rTxt=$('rTxt'), rNome=$('rNome'), rRet=$('rRet'), rAdv=$('rAdv');
+var dg={ativo:false,digitando:false,timer:null,texto:'',prox:null};
+var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function digitar(t){
+  clearTimeout(dg.timer); dg.texto=t; dg.digitando=true; dg.ativo=true;
+  rTxt.innerHTML='<span class="letras"></span><span class="cursor">▌</span>';
+  var l=rTxt.querySelector('.letras'), i=0;
+  if(reduz){ l.textContent=t; dg.digitando=false; return; }
+  (function passo(){ if(i<t.length){ i++; l.textContent=t.slice(0,i); dg.timer=setTimeout(passo,18); } else dg.digitando=false; })();
 }
+var RET_ALT = { indigena:['indigena.png','personagem_indigena.png'], onu:['governo.png','governo_onu.png','onu.png'], cientista:['cientista.png','personagem_cientista.png'], privado:['setor_privado.png','personagem_setor_privado.png'] };
+function setRet(im, id){ var l=RET_ALT[id], k=0; im.onerror=function(){ if(++k<l.length) im.src='assets/personagens/'+l[k]; }; im.src='assets/personagens/'+l[0]; }
+function mostrarFala(s){
+  if(s.id){
+    var c=CX[s.id], g=G[s.id];
+    rCx.className='classe'; rCx.style.setProperty('--cor',g.cor); rCx.style.backgroundImage="url('"+c.caixa+"')";
+    rNome.innerHTML=''; rNome.appendChild(document.createTextNode(c.nome+' '));
+    var cg=document.createElement('span'); cg.className='cargo'; cg.textContent='· '+c.cargo; rNome.appendChild(cg);
+    rRet.innerHTML=''; var im=new Image(); im.alt=''; setRet(im,s.id); rRet.appendChild(im);
+    rWrap.classList.add('comret'); requestAnimationFrame(function(){ rRet.classList.add('vis'); });
+  } else {
+    rCx.className='narrador'; rCx.style.backgroundImage='none'; rNome.textContent='';
+    rRet.classList.remove('vis'); rWrap.classList.remove('comret');
+  }
+  rWrap.classList.add('vis'); digitar(s.txt);
+}
+function dialogo(steps, cb){
+  var i=0;
+  dg.prox=function(){ if(i>=steps.length){ cb(); return; } mostrarFala(steps[i++]); };
+  dg.prox();
+}
+function avancar(){
+  if(!dg.ativo) return;
+  if(dg.digitando){ clearTimeout(dg.timer); var l=rTxt.querySelector('.letras'); if(l) l.textContent=dg.texto; dg.digitando=false; return; }
+  dg.ativo=false; rWrap.classList.remove('vis'); rRet.classList.remove('vis');
+  setTimeout(dg.prox,280);
+}
+rCx.addEventListener('click',function(e){ if(!rAdv.contains(e.target)) avancar(); });
+rAdv.addEventListener('click',function(e){ e.stopPropagation(); avancar(); });
+document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&dg.ativo){ e.preventDefault(); avancar(); } });
+function cena(narr, falas, cb){
+  var s=[]; if(narr) s.push({txt:plain(narr)});
+  falas.forEach(function(f){ s.push({id:f.id,txt:f.t}); });
+  tela(''); dialogo(s,cb);
+}
+function narra(txt, cb){ tela(''); dialogo([{txt:plain(txt)}],cb); }
 
 function abertura(){
   fundo('petroleo'); hud();
-  tela('<h2 class="titulo">Rodada 1 · Energia na costa</h2><p class="sub">O porto precisa de energia. A pergunta é: de onde ela vem?</p><div class="perg" id="np"><em>“'+R.abertura+'”</em></div><button class="btn" id="nb">Começar</button>');
-  $('nb').onclick = contribuir;
+  tela('<h2 class="titulo">Rodada 1 · Transição Energética</h2><p class="sub">Energia limpa ou infraestrutura fóssil? O que pesa mais: o ambiente ou o desenvolvimento?</p>');
+  dialogo([{txt:'“'+R.abertura+'”'}], contribuir);
 }
 
 function contribuir(){
+  fundo('mesa');
   var h = '<h2 class="titulo">Cada grupo coloca algo na mesa</h2><p class="sub">Ninguém resolve nada sozinho. Entregue o que o seu grupo tem.</p><div class="cards">';
   ORDEM.forEach(function(id){ var g=G[id], eu=id===papel;
     h += '<'+(eu?'button':'div')+' class="card'+(eu?'':' espera')+'" id="c_'+id+'" style="--cor:'+g.cor+'"><img src="'+g.ic+'" alt=""><h3>'+g.n+(eu?' (você)':'')+'</h3><p>'+g.rec+'</p><p id="s_'+id+'">'+(eu?R.entrega:'Aguardando…')+'</p></'+(eu?'button':'div')+'>';
@@ -211,18 +350,50 @@ function contribuir(){
 }
 
 function previsao(){
+  fundo('mesa');
   var txt = 'Daqui a pouco vem uma ressaca forte. Se o terminal de petróleo for ampliado, o risco de vazamento é alto. Mangue em pé segura a onda. Decidam sabendo disso.';
-  var intro = papel==='cientista' ? R.previsao+' ' : '';
-  narra(quem('cientista', intro+txt)+(papel==='cientista'?'':'<span class="sep"></span>'+quem(papel, R.previsao)), propostas);
+  var f = [{id:'cientista', t:(papel==='cientista'?R.previsao+' ':'')+txt}];
+  if(papel!=='cientista') f.push({id:papel, t:R.previsao});
+  cena('', f, debateLimpa);
+}
+
+function debateLimpa(){
+  fundo('eolico');
+  cena('<em>“A mesa começa a pesar as saídas. O parque eólico parece a mais fácil de defender: afinal, é energia limpa.”</em>', [
+    {id:'privado', t:'Eólica é a saída mais fácil de vender: energia limpa, sem fumaça no porto.'},
+    {id:'indigena', t:'Limpa? Antes de virar vento, aquilo tudo foi minério. Alguém já contou o que a extração faz com a terra e com a água?'},
+    {id:'cientista', t:'A pergunta faz sentido. A eólica emite bem menos carbono que o petróleo, os dados mostram. Mas limpa não é sem custo: toda turbina começa numa mina.'},
+    {id:'cientista', t:'E depois de instalada vem a manutenção, com navios e equipamentos que queimam combustível e emitem CO₂.'},
+    {id:'privado', t:'E quanto tempo dura? O projeto prevê de 20 a 25 anos, mas vento forte, raio, chuva, sal e colisão desgastam as pás bem antes disso.'},
+    {id:'onu', t:'Aí é trocar, desmontar e descartar. Isso precisa entrar na conta do licenciamento, não pode ficar fora da mesa.'},
+    {id:'indigena', t:'Se não pesa no solo, com a extração, pesa na atmosfera. Esse é um assunto que precisa ser discutido, não só aplaudido.'}
+  ], pontosLimpa);
+}
+
+function pontosLimpa(){
+  var itens = [
+    {i:'mountain', t:'Extração mineral', d:'Aço, cobre, concreto e outros metais saem de minas. Mexe com o solo e a água.'},
+    {i:'fuel', t:'Manutenção', d:'Navios e equipamentos pesados queimam combustível e emitem CO₂.'},
+    {i:'clock', t:'Vida útil', d:'Projeto de 20 a 25 anos, mas vento forte, raio, chuva, sal e colisão podem gastar antes.'},
+    {i:'trash', t:'Fim de vida', d:'As pás são difíceis de reciclar. Pra onde vai o que sobrar?'}
+  ];
+  var h = '<h2 class="titulo">Energia limpa não é tão limpa assim</h2><div class="cards">';
+  itens.forEach(function(x){
+    h += '<div class="card"><span class="em" style="color:var(--argila)">'+I(x.i)+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></div>';
+  });
+  h += '</div><button class="btn" id="nb">Seguir para as propostas</button>';
+  tela(h);
+  $('nb').onclick = function(){ propostas(); };
 }
 
 function propostas(msg){
-  var h = '<h2 class="titulo">Quem tem a palavra final sobre o porto?</h2><p class="sub">'+(msg||'Escolha a proposta do seu grupo. Depois a mesa vota: precisa de 3 dos 4.')+'</p><div class="perg" style="padding:1.2cqw 3cqw"><em>'+R.dica+'</em></div><div class="cards">';
-  ['A','B','C'].forEach(function(k){ var p=PROP[k], falta=cap<p.custo, fit=k===R.pref;
-    h += '<button class="card'+(fit?' fit':'')+'" data-k="'+k+'"'+(falta?' disabled':'')+'><span class="em" style="color:'+p.cor+'">'+I(p.i)+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="efs">'+efs(p.ef)+'</div><p><b>Custo: '+I('coin')+p.custo+'</b>'+(falta?' · falta capital':'')+'</p>'+(fit?'<span class="tag">'+I('star',true)+' Combina com o seu grupo</span>':'')+'</button>';
+  fundo('mesa');
+  var h = '<h2 class="titulo">Quem tem a palavra final sobre o porto?</h2><p class="sub">'+(msg||'Escolha a proposta do seu grupo. Depois a mesa vota: precisa de 3 dos 4.')+'</p><div class="cards">';
+  ['A','B','C'].forEach(function(k){ var p=PROP[k], falta=cap<p.custo;
+    h += '<button class="card" data-k="'+k+'"'+(falta?' disabled':'')+'><span class="em">'+I(p.i)+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="efs">'+efs(p.ef)+'</div><p><b>Custo: '+I('coin')+p.custo+'</b>'+(falta?' · falta capital':'')+'</p>'+'</button>';
   });
   tela(h+'</div>');
-  Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ escolha=b.dataset.k; fundo(PROP[escolha].bg); votar(); }; });
+  Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ escolha=b.dataset.k; fundo('mesa'); votar(); }; });
 }
 
 function votar(){
@@ -269,11 +440,12 @@ function evento(){
   if(escolha==='A'){ ef={nat:-3,eco:-2}; tx='A ressaca rompeu o duto do terminal. Óleo na praia e nos manguezais.'; }
   else if(escolha==='B'){ ef={com:-1,nat:-1}; tx='A ressaca danificou parte das turbinas e afastou os barcos de pesca por alguns dias.'; }
   else { ef={nat:0}; tx='A ressaca chegou, mas o mangue restaurado segurou a onda. Quase nenhum estrago.'; }
-  fundo(escolha==='C'?'mangue':'petroleo'); mudar(ef);
-  narra('<em>“'+tx+'”</em><span class="sep"></span>'+quem(papel, R.evento[escolha]), fundoEmergencia, 'Ver o que dá pra salvar');
+  fundo(PROP[escolha].bg); mudar(ef);
+  cena('<em>“'+tx+'”</em>', [{id:papel, t:R.evento[escolha]}], fundoEmergencia, 'Ver o que dá pra salvar');
 }
 
 function fundoEmergencia(){
+  fundo('mesa');
   var eu = papel==='onu';
   var h = '<h2 class="titulo">'+I('lifebuoy')+' Fundo de Emergência</h2><p class="sub">'+(eu?'Você pode recuperar 1 ponto de um indicador. Qual a mesa escolhe?':'Helena pode recuperar 1 ponto de um indicador. Qual a mesa escolhe?')+'</p><div class="cards">';
   Object.keys(IND).forEach(function(k){ h += '<button class="card" data-k="'+k+'"><span class="em tipo">'+I(IND[k].i)+'</span><h3>'+IND[k].n+'</h3><p>Agora: '+ind[k]+'/10</p></button>'; });
@@ -282,6 +454,7 @@ function fundoEmergencia(){
 }
 
 function resumo(){
+  fundo('mesa');
   var min = Math.min(ind.nat,ind.eco,ind.com,ind.cli), soma = ind.nat+ind.eco+ind.com+ind.cli, perdeu = min<=0;
   var est = perdeu ? 0 : min>=5 && soma>=24 ? 3 : min>=3 ? 2 : 1;
   try { sessionStorage.setItem('cop31_ind', JSON.stringify(ind)); sessionStorage.setItem('cop31_cap', cap); sessionStorage.setItem('cop31_r1', escolha); } catch(e){}
@@ -298,7 +471,7 @@ function resumo(){
 (function precarregar(){
   var urls = [];
   Object.keys(FUNDOS).forEach(function(k){ urls.push(FUNDOS[k]); });
-  Object.keys(G).forEach(function(k){ urls.push(G[k].ic); });
+  Object.keys(G).forEach(function(k){ urls.push(G[k].ic); urls.push(G[k].ret); });
   urls.forEach(function(u){ var im = new Image(); im.src = u; });
 })();
 
