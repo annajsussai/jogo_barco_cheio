@@ -25,7 +25,7 @@ padding:max(clamp(6px,2vw,28px),env(safe-area-inset-top)) max(clamp(6px,2vw,28px
 #chip small{display:block;font:700 .52em var(--ui);letter-spacing:.24em;color:var(--argila)}#chip b{font-style:italic;font-weight:600}
 #dots{position:absolute;z-index:5;top:2.6cqw;right:2cqw;display:flex;gap:.8cqw}
 #dots i{width:1.2cqw;height:1.2cqw;min-width:7px;min-height:7px;border-radius:50%;background:rgba(247,239,220,.35)}#dots i.on{background:var(--ouro);box-shadow:0 0 0 2px rgba(255,248,232,.6)}
-#palco{position:absolute;z-index:4;inset:8cqw 3cqw 2.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqw;overflow-y:auto}
+#palco{position:absolute;z-index:4;inset:6cqw 3cqw 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqw;overflow-y:auto}
 .fade>*{animation:ap .5s ease both}@keyframes ap{from{opacity:0;transform:translateY(12px)}}
 .titulo{margin:0;font:600 clamp(16px,3cqw,32px)/1.15 var(--serif);text-align:center;color:#fbf3e1;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .sub{margin:0;font-style:italic;font-size:clamp(11px,1.6cqw,18px);text-align:center;color:rgba(251,243,225,.92);text-shadow:0 1px 8px rgba(0,0,0,.7)}
@@ -34,7 +34,7 @@ padding:max(clamp(6px,2vw,28px),env(safe-area-inset-top)) max(clamp(6px,2vw,28px
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn.leve{background:rgba(247,239,220,.92);color:var(--tinta);box-shadow:0 0 0 2px var(--ouro) inset,0 8px 18px -6px rgba(0,0,0,.5)}
 .row{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap;width:100%;align-items:stretch}
 .svgi{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
-.estrelas{display:flex;gap:1cqw;justify-content:center;color:var(--ouro);font-size:clamp(24px,5cqw,52px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}.estrelas .vazia{opacity:.3}
+.estrelas{display:flex;gap:1cqw;justify-content:center;color:var(--ouro);font-size:clamp(20px,3.6cqw,40px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}.estrelas .vazia{opacity:.3}
 .pts{font:600 clamp(18px,3.4cqw,36px) var(--serif);color:#fbf3e1;text-shadow:0 2px 10px rgba(0,0,0,.55)}.pts small{font-size:.45em;opacity:.85}
 /* barras */
 .bars{width:min(92%,640px);display:flex;flex-direction:column;gap:.8cqw;padding:1.6cqw 2.2cqw}
@@ -137,79 +137,41 @@ function json(k){try{return JSON.parse(ler(k))}catch(e){return null}}
 var papel=ler('cop31_papel'); if(!G[papel]) papel='privado';
 var ini={nat:6,eco:6,com:6,cli:6};
 var fim=json('cop31_ind')||ini, cap=parseInt(ler('cop31_cap'))||0;
-var hist=[ini].concat(json('cop31_hist')||[]); if(hist.length<4) hist=[ini,fim];
 var esc=[ler('cop31_r1'),ler('cop31_r2'),ler('cop31_r3')];
 
 /* Pontuação final (0-100): indicadores 70 + escolhas 24 + capital 6 */
 var soma=fim.nat+fim.eco+fim.com+fim.cli, min=Math.min(fim.nat,fim.eco,fim.com,fim.cli);
 var qs=esc.reduce(function(a,k){return a+(QUAL[k]!=null?QUAL[k]:1)},0);
-var pontos=Math.round(soma/40*70+qs/6*24+Math.min(cap,3)*2);
+var pInd=Math.round(soma/40*70), pEsc=Math.round(qs/6*24), pCap=Math.min(cap,3)*2;
+var pontos=Math.min(100,pInd+pEsc+pCap);
 var perdeu=min<=0, est=perdeu?0:(pontos>=75&&min>=5)?3:pontos>=50?2:1;
 var FRASE=['O barco furou. Dá pra tentar outra rota.','O barco chegou, mas com o casco marcado. A costa ainda pede cuidado.','A costa resistiu e a mesa aprendeu a decidir junto. Bom trabalho!','Barco cheio e inteiro! Todo mundo a bordo, com decisões que se sustentam.'];
-function frase(){return FRASE[est===0?0:est===1?1:est===2?2:3];}
 
 function chip(){var g=G[papel];$('chip').innerHTML='<img src="'+g.ic+'" alt=""><div><small>VOCÊ</small><b>'+g.q+'</b></div>';}
 function stars(){return perdeu?I('droplet',true):[1,2,3].map(function(n){return '<span class="'+(n<=est?'':'vazia')+'">'+I('star',true)+'</span>';}).join('');}
 function d(v){return (v>0?'+':'')+v;}
 
-function pgResultado(){
+function tela(){
   var h='<h2 class="titulo">Balanço final da jornada</h2><div class="estrelas">'+stars()+'</div><div class="pts">'+pontos+' <small>/ 100 pontos</small></div>';
   h+='<div class="papel bars">'+Object.keys(IND).map(function(k){var x=IND[k],v=fim[k],dl=v-ini[k];
-    return '<div class="br"><span>'+I(x.i)+' '+x.n+'</span><div class="tr"><i data-w="'+v*10+'" style="background:'+x.c+'"></i><u style="left:60%"></u></div><b class="d '+(dl>0?'mais':dl<0?'menos':'')+'">'+v+'/10 ('+d(dl)+')</b></div>';}).join('')+'<div class="leg">A linha escura marca onde você começou (6/10).</div></div>';
-  h+='<p class="sub">'+frase()+'</p>';
-  return h;
-}
-function pgGrafico(){
-  var X=[50,160,270,380],Y=function(v){return 175-v*15;},lab=['Início','Rodada 1','Rodada 2','Rodada 3'];
-  var s='<svg viewBox="0 0 430 210" role="img" aria-label="Evolução dos indicadores por rodada">';
-  [0,5,10].forEach(function(v){s+='<line x1="38" x2="410" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(58,36,23,.25)" stroke-dasharray="4 4"/><text x="30" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#3a2417" font-family="Inter">'+v+'</text>';});
-  lab.forEach(function(t,i){s+='<text x="'+X[i]+'" y="200" font-size="11" text-anchor="middle" fill="#3a2417" font-family="Inter" font-weight="700">'+t+'</text>';});
-  Object.keys(IND).forEach(function(k){var pts=hist.slice(0,4).map(function(o,i){return X[i]+','+Y(o[k]);});
-    s+='<polyline fill="none" stroke="'+IND[k].c+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="'+pts.join(' ')+'"/>';
-    hist.slice(0,4).forEach(function(o,i){s+='<circle cx="'+X[i]+'" cy="'+Y(o[k])+'" r="4.5" fill="#fffaf0" stroke="'+IND[k].c+'" stroke-width="2.5"/>';});});
-  s+='</svg>';
-  var lg='<div class="lg">'+Object.keys(IND).map(function(k){return '<span><i style="background:'+IND[k].c+'"></i>'+IND[k].n+'</span>';}).join('')+'</div>';
-  return '<h2 class="titulo">Como a costa mudou</h2><p class="sub">Cada ponto é o fim de uma rodada.</p><div class="papel graf">'+s+lg+'</div>';
-}
-function pgBem(){
-  var cards=[1,2,3].map(function(r,i){var k=esc[i],q=QUAL[k]!=null?QUAL[k]:1,nome=NOMES[r][k]||'Sem registro';
-    return '<div class="papel card"><span class="rn">Rodada '+r+' · '+TEMAS[r]+'</span><h3>'+nome+'</h3><span class="tag t'+q+'">'+I(q===2?'check':q===1?'clock':'x')+' '+QTXT[q]+'</span><p>'+QNOTA[q]+'</p></div>';}).join('');
-  var ks=Object.keys(IND).slice().sort(function(a,b){return (fim[b]-ini[b])-(fim[a]-ini[a]);}),m=ks[0],p=ks[3];
-  var best='<div class="papel perg">'+I('star',true)+' <b>Maior ganho:</b> '+IND[m].n+' ('+d(fim[m]-ini[m])+'). '+(fim[p]<ini[p]?'<b>Ponto de atenção:</b> '+IND[p].n+' ('+d(fim[p]-ini[p])+'). ':'')+I('coin')+' Capital que sobrou: <b>'+cap+'</b>.</div>';
-  return '<h2 class="titulo">O que foi bem</h2><div class="row">'+cards+'</div>'+best;
-}
-function pgCuriosidades(){
-  var C=[['flag','Sem Pacto de Antália','A COP31 acabou em 22 de novembro, após dois dias de prorrogação. O texto final foi barrado por combustíveis fósseis e finanças, mas várias decisões foram aprovadas.'],
-   ['users','Presidência dividida','A Turquia presidiu a conferência e a Austrália presidiu as negociações. Um arranjo incomum, fruto de anos de disputa pela sede.'],
-   ['plug','Meta 35x35','Países que somam cerca de metade da economia mundial apoiaram eletrificar 35% da energia até 2035. A IEA estima que o mundo sairia de 23% para mais de 33%.'],
-   ['wave','Adaptação em aberto','Ficou sem definição como triplicar o financiamento de adaptação até 2035. Também foi criado um grupo para melhorar os 59 Indicadores de Adaptação de Belém.']];
-  return '<h2 class="titulo">Você sabia? Curiosidades da COP31</h2><div class="grid2">'+C.map(function(c){return '<div class="papel card"><span class="em">'+I(c[0])+'</span><div><h3>'+c[1]+'</h3><p>'+c[2]+'</p></div></div>';}).join('')+'</div>';
-}
-function pgFim(){
-  return '<h2 class="titulo">'+(perdeu?'Quer tentar outra rota?':'Obrigado por navegar com a gente!')+'</h2><div class="estrelas">'+stars()+'</div><p class="sub">Ninguém se salva sozinho. Quer escolher outro grupo e ver como a costa muda?</p><div class="row" style="width:auto"><button class="btn" id="again">Jogar de novo</button></div>';
-}
-var PAGS=[pgResultado,pgGrafico,pgBem,pgCuriosidades,pgFim],pg=0;
-function desenhar(){
-  var h=PAGS[pg]();
-  if(pg<PAGS.length-1) h+='<div class="row" style="width:auto">'+(pg?'<button class="btn leve" id="prev">Voltar</button>':'')+'<button class="btn" id="next">'+(pg===PAGS.length-2?'Finalizar':'Seguir')+'</button></div>';
-  else h+='<div class="row" style="width:auto"><button class="btn leve" id="prev">Rever balanço</button></div>';
+    return '<div class="br"><span>'+I(x.i)+' '+x.n+'</span><div class="tr"><i data-w="'+v*10+'" style="background:'+x.c+'"></i><u style="left:60%"></u></div><b class="d '+(dl>0?'mais':dl<0?'menos':'')+'">'+v+'/10 ('+d(dl)+')</b></div>';}).join('')+'</div>';
+  h+='<div class="papel perg">'+I('leaf')+' Indicadores: <b>'+pInd+'</b>/70 &nbsp;·&nbsp; '+I('check')+' Escolhas: <b>'+pEsc+'</b>/24 &nbsp;·&nbsp; '+I('coin')+' Capital: <b>'+pCap+'</b>/6</div>';
+  h+='<p class="sub">'+FRASE[est]+'</p>';
+  h+='<div class="row" style="width:auto"><button class="btn" id="again">'+(perdeu?'Tentar outra rota':'Jogar de novo')+'</button></div>';
   palco.innerHTML=h; palco.className='fade'; palco.scrollTop=0;
-  $('dots').innerHTML=PAGS.map(function(_,i){return '<i class="'+(i===pg?'on':'')+'"></i>';}).join('');
-  var n=$('next'),p=$('prev'),a=$('again');
-  if(n) n.onclick=function(){pg++;desenhar();};
-  if(p) p.onclick=function(){pg=pg===PAGS.length-1?0:pg-1;desenhar();};
-  if(a) a.onclick=reiniciar;
+  $('dots').innerHTML='';
+  $('again').onclick=reiniciar;
   requestAnimationFrame(function(){Array.prototype.forEach.call(palco.querySelectorAll('i[data-w]'),function(b){b.style.width=b.dataset.w+'%';});});
 }
 function reiniciar(){
-  try{['cop31_ind','cop31_cap','cop31_hist','cop31_r1','cop31_r2','cop31_r3','cop31_papel','cop31_postura','cop31_decisao'].forEach(function(k){sessionStorage.removeItem(k);});}catch(e){}
+  try{['cop31_ind','cop31_cap','cop31_r1','cop31_r2','cop31_r3','cop31_papel','cop31_postura','cop31_decisao'].forEach(function(k){sessionStorage.removeItem(k);});}catch(e){}
   window.location.href='index.html';
 }
-chip(); desenhar();
+chip(); tela();
 </script>
 <script>
 /* Barco Cheio — tela cheia a qualquer momento + carregamento de 10s.
-   Incluir no fim do <body> de TODAS as páginas: <script src="fullscreen.js"></script> */
+   (tela cheia + carregamento) */
 (function () {
   var ESPERA_MS = 10000;
   function topDoc() { try { void top.document.body; return top.document; } catch (e) { return document; } }
