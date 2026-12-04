@@ -410,7 +410,7 @@ function narra(txt, cb){ tela(''); dialogo([{txt:plain(txt)}],cb); }
 function abertura(){
   fundo('petroleo'); hud();
   tela('<h2 class="titulo">Rodada 1 · Transição Energética</h2><p class="sub">Energia limpa ou infraestrutura fóssil? O que pesa mais: o ambiente ou o desenvolvimento?</p>');
-  dialogo([{txt:'“Faltam semanas para a COP31, em Antália, e o porto precisa chegar com uma posição. O terminal de petróleo abastece a usina térmica que mantém o porto ligado. '+R.abertura+'”'}], contribuir);
+  dialogo([{txt:'“Faltam semanas para a COP31, em Antália, e o porto precisa chegar com uma posição. O terminal de petróleo abastece a usina térmica que mantém o porto ligado.”'},{txt:'“'+R.abertura+'”'}], contribuir);
 }
 
 /* # cada grupo entrega seu recurso */
