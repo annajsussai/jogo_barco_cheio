@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Lora:wght@500;600&family=Inter:wght@600;700&display=swap">
 <style>
+/* # cores e fontes */
 :root{--tinta:#3a2417;--areia:#f1e6cf;--argila:#2f7f79;--argila-esc:#1f5c58;--folha:#2f6b4f;--ouro:#d9a441;--ruim:#b23a2a;--bom:#2f6b4f;
 --serif:'Fraunces',Georgia,serif;--texto:'Lora',Georgia,serif;--ui:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;height:100%}
@@ -23,6 +24,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh;pa
 #bg{position:absolute;inset:0;background:center/cover;filter:saturate(.85) brightness(.78);transform:scale(1.04);transition:opacity .6s}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,26,20,0) 40%,rgba(12,26,20,.45) 100%)}
 
+/* # hud: personagem e indicadores */
 #hud{position:absolute;z-index:5;top:2cqw;left:2cqw;right:2cqw;display:flex;justify-content:space-between;align-items:flex-start;gap:1.5cqw}
 #chip{--cor:var(--argila);position:relative;display:flex;align-items:center;gap:1cqw;padding:.45cqw 2cqw .45cqw .45cqw;border-radius:999px;color:var(--tinta);font-family:var(--serif);font-weight:600;font-size:clamp(11px,1.7cqw,18px);line-height:1.1;background:linear-gradient(135deg,#fffaf0,#f6dcb4);border:2px solid var(--ouro);box-shadow:0 0 0 3px rgba(255,248,232,.7),0 0 0 4.5px color-mix(in srgb,var(--cor) 55%,var(--ouro)),0 8px 18px -4px rgba(0,0,0,.45)}
 #chip img{width:clamp(24px,3.8cqw,40px);height:clamp(24px,3.8cqw,40px);padding:3px;border-radius:50%;object-fit:contain;background:#fff;box-shadow:0 0 0 2.5px var(--ouro),0 0 0 5px color-mix(in srgb,var(--cor) 60%,#fff)}
@@ -38,6 +40,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh;pa
 #pool{position:absolute;z-index:5;left:2cqw;top:8.5cqw;display:none;gap:.8cqw;padding:.5cqw 1cqw;border-radius:999px;background:rgba(16,32,24,.78);border:1px solid rgba(217,164,65,.7);font:700 clamp(9px,1.3cqw,14px) var(--ui)}
 #pool span{white-space:nowrap}
 
+/* # palco: area central das telas */
 #palco{position:absolute;z-index:4;inset:9cqw 3cqw 2.5cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;overflow-y:auto}
 .fade{animation:ap .5s ease both}@keyframes ap{from{opacity:0;transform:translateY(12px)}}
 .titulo{margin:0;font:600 clamp(16px,3cqw,32px)/1.15 var(--serif);text-align:center;color:#fbf3e1;text-shadow:0 2px 14px rgba(0,0,0,.6)}
@@ -48,6 +51,7 @@ body{display:flex;align-items:center;justify-content:center;min-height:100dvh;pa
 .perg em{font-style:italic}
 .btn{padding:1.2cqw 3.2cqw;border:none;border-radius:999px;cursor:pointer;color:#fff8e8;font:700 clamp(10px,1.4cqw,15px) var(--ui);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 2px #fbe3b0 inset,0 0 0 4px var(--argila-esc),0 10px 22px -6px rgba(0,0,0,.55);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.45;pointer-events:none}.btn.leve{background:rgba(247,239,220,.92);color:var(--tinta);box-shadow:0 0 0 2px var(--ouro) inset,0 8px 18px -6px rgba(0,0,0,.5)}
+/* # cards das propostas e votos */
 .cards{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap;width:100%}
 .card{width:clamp(110px,21cqw,215px);padding:1.2cqw 1.1cqw;display:flex;flex-direction:column;align-items:center;gap:.6cqw;text-align:center;color:var(--tinta);border-radius:20px;cursor:pointer;font-family:var(--texto);background:linear-gradient(160deg,#fffaf0,#f6e1b8);border:2.5px solid rgba(138,74,38,.45);box-shadow:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s,opacity .4s}
 button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-shadow:0 0 0 3px var(--ouro),0 18px 30px -8px rgba(0,0,0,.6)}
@@ -84,6 +88,7 @@ button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-
 @media (max-width:0px) and (min-width:99999px){.ret{height:84px;max-width:80px}.bal{padding:12px 14px;font-size:14px}#logo{width:48px}}
 
 :root{--raio-caixa:clamp(18px,3.4cqw,34px);--dlg-pad-top:13%;--dlg-pad-right:10%;--dlg-pad-bottom:15%;--dlg-pad-left:9%}
+/* # caixa de dialogo */
 #rWrap{position:absolute;left:0;right:0;bottom:3.5%;z-index:6;display:flex;flex-direction:column;align-items:center;opacity:0;pointer-events:none;transition:opacity .35s ease}
 #rWrap.vis{opacity:1;pointer-events:auto}
 #rWrap.comret{padding-left:24%;padding-right:2%}
@@ -103,10 +108,8 @@ button.card:hover:not([disabled]){transform:translateY(-6px) rotate(-.5deg);box-
 #rCx.classe #rAdv{right:3.4%;bottom:auto;top:44%}
 @media (max-width:0px) and (min-width:99999px){#rWrap{bottom:10px;padding:0 10px!important}#rCx{width:100%}#rCx.classe{aspect-ratio:auto;min-height:200px;background-size:cover;padding:30px 52px 24px 24px;justify-content:flex-start}#rTxt,#rCx.classe #rTxt{font-size:16px}#rRet{left:4%;bottom:260px;height:36%;width:44%}#rAdv,#rCx.classe #rAdv{width:44px;height:44px;right:10px;bottom:10px;top:auto}}
 
-/* ===== Responsivo: celular, tablet e PC ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env(safe-area-inset-left));padding-right:max(clamp(6px,2vw,28px),env(safe-area-inset-right));padding-top:max(clamp(6px,2vw,28px),env(safe-area-inset-top));padding-bottom:max(clamp(6px,2vw,28px),env(safe-area-inset-bottom));touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-/* Paisagem: o quadro 16:9 sempre cabe inteiro na altura da tela */
 @media all{
   #moldura{width:min(100%,1040px,calc((100vh - 24px) * 16 / 9 + 14px));width:min(100%,1040px,calc((100dvh - 24px) * 16 / 9 + 14px));max-width:none}
 }
@@ -114,7 +117,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
   body{padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
   #moldura{width:min(100%,calc((100vh - 8px) * 16 / 9 + 10px));width:min(100%,calc((100dvh - 8px) * 16 / 9 + 10px));padding:3px}
 }
-/* Retrato (celular e tablet em pe): tela cheia, empilhado */
 @media (max-width:0px) and (min-width:99999px){
   body{padding:0;align-items:stretch}
   #moldura{width:100%;max-width:none;display:flex}
@@ -122,7 +124,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
 @media (max-width:0px) and (min-width:99999px){
   #moldura{max-width:900px;margin:0 auto;border-radius:0}
 }
-/* Toque: sem hover preso e alvos de toque confortaveis */
 @media (hover:none) and (pointer:coarse){
   .papel:hover,.opcao:hover,button.card:hover:not([disabled]),.btn:hover,#okBtn:hover,#startBtn:hover,#advanceBtn:hover,#objectiveGrid p:hover{transform:none}
   .papel:hover{border-color:rgba(58,36,23,.16);background:rgba(247,239,220,.93);box-shadow:0 10px 24px -6px rgba(0,0,0,.5)}
@@ -133,7 +134,6 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
 }
 
 
-/* ===== Padronização: tudo no estilo da tela "Energia limpa não é tão limpa assim" ===== */
 :root{--papel:linear-gradient(160deg,#fffaf0,#f6e1b8);--borda:2.5px solid rgba(138,74,38,.45);--sombra:0 0 0 3px rgba(251,240,214,.8),0 12px 24px -8px rgba(0,0,0,.55)}
 #vig{background:linear-gradient(180deg,rgba(12,26,20,.4),rgba(12,26,20,0) 30%,rgba(12,26,20,0) 60%,rgba(12,26,20,.35))}
 .titulo{text-shadow:0 2px 10px rgba(0,0,0,.55)}
@@ -150,7 +150,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
 button.card:hover:not([disabled]){transform:translateY(-5px)}
 .card.cheio{box-shadow:0 0 0 3px var(--cor),0 12px 24px -8px rgba(0,0,0,.55)}
 
-/* ===== Aviso: vire o celular (so aparece em pe, em aparelho de toque) ===== */
+/* # aviso de girar o celular */
 #girar{display:none;position:fixed;inset:0;z-index:99999;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,2.4vh,22px);padding:20px 24px 70px;overflow:hidden;text-align:center;color:#3a2417;background:radial-gradient(ellipse at 50% 42%,rgba(247,239,220,.96) 0%,rgba(241,230,207,.86) 45%,rgba(235,223,196,.55) 100%),url('assets/bg/inicial.jpeg') center/cover,#ebdfc4;font-family:'Fraunces',Georgia,serif;-webkit-user-select:none;user-select:none}
 #girar::before{content:"";position:absolute;inset:12px;border:2px solid rgba(138,74,38,.45);border-radius:22px;box-shadow:inset 0 0 0 4px rgba(247,239,220,.55),inset 0 0 0 5px rgba(217,164,65,.6);pointer-events:none;z-index:2}
 #girar>*{flex-shrink:0}
@@ -176,7 +176,6 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 @media (orientation:portrait) and (max-height:600px){#girar .medalha{display:none}}
 @media (prefers-reduced-motion:reduce){#girar .medalha,#girar .seta,#girar .mar{animation:none}#girar .tel{animation:none;transform:rotate(-90deg)}}
 
-/* ===== Glossario (canto esquerdo, logo abaixo do Capital) ===== */
 #lateral{position:absolute;z-index:30;left:2cqw;top:8.5cqw;display:flex;flex-direction:column;align-items:flex-start;gap:.8cqw;max-width:34cqw}
 #lateral #pool{position:static;left:auto;top:auto}
 #glosBtn{display:inline-flex;align-items:center;gap:.55cqw;max-width:100%;padding:.5cqw 1cqw;border-radius:12px;cursor:pointer;color:var(--tinta);font:700 clamp(9px,1.3cqw,14px) var(--ui);background:rgba(247,239,220,.94);border:2px solid rgba(217,164,65,.8);box-shadow:0 5px 12px -4px rgba(0,0,0,.5);transition:transform .15s,background .25s,box-shadow .25s}
@@ -203,14 +202,12 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 #glosLista .item.agora{background:rgba(217,164,65,.24);border-left-color:var(--ouro)}
 #glosLista dt{margin:0 0 .2cqw;font:700 clamp(10px,1.5cqw,16px) var(--serif);color:var(--argila-esc)}
 #glosLista dd{margin:0;font:500 clamp(9px,1.3cqw,14px)/1.35 var(--texto)}
-/* barra de rolagem no tema: trilho de pergaminho, alça de argila com aro dourado */
 #glosLista::-webkit-scrollbar{width:12px}
 #glosLista::-webkit-scrollbar-track{border-radius:99px;background:rgba(138,74,38,.14);box-shadow:inset 0 0 0 1px rgba(138,74,38,.22)}
 #glosLista::-webkit-scrollbar-thumb{border-radius:99px;border:2px solid #f3dca8;background:linear-gradient(90deg,#4a9a92,var(--argila) 55%,var(--argila-esc));box-shadow:0 0 0 1px var(--ouro)}
 #glosLista::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#e6b95a,var(--ouro) 55%,#b8862a)}
 @supports not selector(::-webkit-scrollbar){#glosLista{scrollbar-width:thin;scrollbar-color:var(--argila) rgba(138,74,38,.18)}}
 
-/* ===== Celular: tela cheia, sem moldura nem fundo bege ===== */
 @media (hover:none) and (pointer:coarse){
   html,body{background:#16271f!important;overflow:hidden}
   body{position:fixed;inset:0;height:auto!important;min-height:0!important;
@@ -235,6 +232,7 @@ button.card:hover:not([disabled]){transform:translateY(-5px)}
 </div></div>
 <script>
 
+/* # icones svg */
 var ICO = {
   leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
   anchor:'<path d="M12 22V8"/><circle cx="12" cy="5" r="3"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
@@ -260,8 +258,10 @@ var ICO = {
 };
 function I(n, fill){ return '<svg class="svgi" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[n]+'</svg>'; }
 
+/* # fundos de cena */
 var FUNDOS = { mesa:'assets/bg/bg_mesa_redonda.jpg', espera:'assets/bg/bg_petroleo.jpeg', obra:'assets/bg/inicial.jpeg', rede:'assets/bg/bg_mangue.jpeg' };
 var IND = { nat:{n:'Natureza',i:'leaf'}, eco:{n:'Economia local',i:'anchor'}, com:{n:'Comunidade',i:'home'}, cli:{n:'Clima',i:'sun'} };
+/* # grupos, falas e votos */
 var G = {
   indigena:{ret:'assets/personagens/indigena.png', n:'Povos indígenas', ic:'assets/icon/icon_indigena.png', cor:'#2b6a4c', quem:'Temó', voto:{A:0,B:0,C:1}, rec:I('badge')+' Aval comunitário', sim:'Conta com a gente.', nao:'Sem escuta, sem aval.'},
   onu:{ret:'assets/personagens/governo.png', n:'Governo', ic:'assets/icon/icon_onu_federal.png', cor:'#2a5f8a', quem:'Helena', voto:{A:1,B:1,C:1}, rec:I('lifebuoy')+' Fundo de Emergência +'+I('coin')+'1', sim:'Dá pra tocar no orçamento.', nao:'Não fecha na lei.'},
@@ -269,12 +269,14 @@ var G = {
   privado:{ret:'assets/personagens/setor_privado.png', n:'Setor privado', ic:'assets/icon/icon_setor_privado.png', cor:'#b0446a', quem:'Isadora', voto:{A:1,B:1,C:1}, rec:I('coin')+' Capital +3', sim:'Posso colocar capital nisso.', nao:'Não vejo retorno.'}
 };
 var ORDEM = ['indigena','onu','cientista','privado'];
+/* # propostas da rodada */
 var PROP = {
   A:{t:'Esperar o próximo acordo global', i:'clock', cor:'#b23a2a', custo:0, bg:'espera', ef:{eco:1,cli:-2,com:-1,nat:-1}, d:'Não gasta agora, mas a costa segue exposta enquanto o mundo não decide.'},
   B:{t:'Grande obra de contenção', i:'mountain', cor:'#2a5f8a', custo:4, bg:'obra', ef:{eco:2,com:1,nat:-2}, d:'Um muro decidido de cima protege o porto rápido, mas é caro e mexe na praia.'},
-  C:{t:'Rede costeira com auditoria', i:'badge', cor:'#2f6b4f', custo:3, bg:'rede', ef:{com:2,nat:2,cli:1,eco:-1}, d:'Vários centros de decisão, contas abertas e mangue como defesa. Dá mais trabalho.'}
+  C:{t:'Rede costeira com auditoria', i:'badge', cor:'#2f6b4f', custo:3, bg:'rede', ef:{com:2,nat:2,cli:1,eco:-1}, d:'Prefeitura, comunidade, ciência e empresa decidem juntos, o dinheiro é auditado e o mangue protege a orla. Dá mais trabalho.'}
 };
 var SA = 'Sem o aval dos povos indígenas, a comunidade reage: o plano para a costa vira conflito.';
+/* # textos de cada papel */
 var ROLE = {
   indigena:Object.assign({"abertura": "A COP31 acabou sem o grande acordo, e a maré continua subindo na porta da aldeia. Quem vai pagar para proteger a costa? Quem confere se o dinheiro chega? Quatro grupos, a última mesa.", "entrega": "Toque para dar o aval", "previsao": "A maré não espera reunião. Nosso povo já mudou casa de lugar.", "pref": "C", "dica": "A rede dá voz a quem vive na costa. É a que mais combina com o seu território.", "ressalva": "Propus, mas isso deixa o meu território exposto.", "evento": {"A": "Esperaram o mundo decidir, e quem perdeu o chão fomos nós.", "B": "Levantaram o muro sem perguntar. A praia onde a gente pesca está sumindo.", "C": "Desta vez a gente decidiu junto e conferiu junto. A costa é nossa também."}, "fim": {"3": "A costa aguentou e o seu povo ajudou a decidir. O barco chega cheio e inteiro.", "2": "A costa resistiu, com marcas. A sua voz precisa continuar na mesa.", "1": "O barco chega por pouco. A comunidade pagou uma parte grande da conta.", "0": "O território não aguentou o peso das decisões."}, "semAvalEu": "Você propôs contra o próprio território, e a comunidade cobra uma explicação."},{semAval:SA}),
   onu:Object.assign({"abertura": "Você voltou de Antália sem o acordo geral. Há decisões sobre adaptação, mas o dinheiro é curto e a cobrança é sua. Quatro grupos, a última mesa.", "entrega": "Toque para liberar o fundo", "previsao": "Sem fonte de recurso e sem prestação de contas, nenhum plano passa.", "pref": "C", "dica": "Dividir a decisão e auditar o gasto protege o orçamento e a confiança.", "ressalva": "Propus, mesmo com ressalvas.", "evento": {"A": "Adiar também foi uma decisão, e a emergência saiu mais cara.", "B": "A obra saiu com a minha assinatura. Agora a praia vizinha cobra a conta.", "C": "Com as contas abertas, ficou mais fácil corrigir o rumo e pedir mais recurso."}, "fim": {"3": "A costa aguentou e as contas fecharam à vista de todos. Política que se sustenta.", "2": "A costa resistiu, mas o orçamento sentiu.", "1": "O barco chega por pouco. Faltou plano e sobrou emergência.", "0": "O orçamento e a costa não seguraram."}, "semAvalEu": ""},{semAval:SA}),
@@ -290,6 +292,7 @@ var R = ROLE[papel];
 var $ = function(i){return document.getElementById(i)}, palco = $('palco');
 function quem(id, txt){ return '<b class="quem" style="color:'+G[id].cor+'">'+G[id].quem+'</b><span style="display:inline-block;width:.4em"></span><em>“'+txt+'”</em>'; }
 
+/* # indicadores */
 function hud(){
   var g = G[papel], nome = g.quem;
   $('chip').style.setProperty('--cor', g.cor);
@@ -298,6 +301,7 @@ function hud(){
     return '<div class="ind'+(ind[k]<=3?' baixo':'')+'" id="i_'+k+'">'+I(IND[k].i)+IND[k].n+' · '+ind[k]+'/10<div class="barra"><i style="width:'+ind[k]*10+'%"></i></div></div>';
   }).join('');
 }
+/* # aplica efeitos nos indicadores */
 function mudar(ef){
   Object.keys(ef).forEach(function(k){ ind[k] = Math.max(0, Math.min(10, ind[k]+ef[k])); });
   hud();
@@ -342,6 +346,7 @@ function mostrarFala(s){
   }
   rWrap.classList.add('vis'); digitar(s.txt);
 }
+/* # dialogo com digitacao */
 function dialogo(steps, cb){
   var i=0;
   dg.prox=function(){ if(i>=steps.length){ cb(); return; } mostrarFala(steps[i++]); };
@@ -363,12 +368,16 @@ function cena(narr, falas, cb){
 }
 function narra(txt, cb){ tela(''); dialogo([{txt:plain(txt)}],cb); }
 
+function ctx(){var r=null;try{r=sessionStorage.getItem('cop31_r2')}catch(e){}
+  return {A:'O arrasto deixou o estoque no chão e a pesca pequena sentiu. ',B:'A área protegida recuperou parte do peixe, mas deixou pescadores de fora. ',C:'O acordo de pesca deu certo e o peixe voltou aos poucos. '}[r]||'';}
+/* # fluxo da rodada: abertura */
 function abertura(){
   fundo('obra'); hud();
   tela('<h2 class="titulo">Rodada 3 · Depois da COP31</h2><p class="sub">Sem acordo geral, quem paga e quem fiscaliza a proteção da costa?</p>');
-  dialogo([{txt:'“'+R.abertura+'”'}], contribuir);
+  dialogo([{txt:'“'+ctx()+R.abertura+'”'}], contribuir);
 }
 
+/* # cada grupo entrega seu recurso */
 function contribuir(){
   fundo('mesa');
   var h = '<h2 class="titulo">Cada grupo coloca algo na mesa</h2><p class="sub">Ninguém resolve nada sozinho. Entregue o que o seu grupo tem.</p><div class="cards">';
@@ -399,7 +408,7 @@ function debateLimpa(){
   fundo('mesa');
   cena('<em>“Em Antália, a COP31 terminou sem o acordo geral. Na volta para casa, a costa ainda precisa de uma resposta.”</em>', [
     {id:'onu', t:'Algumas decisões saíram, mas o dinheiro para adaptação continua em disputa.'},
-    {id:'privado', t:'Sem acordo global, talvez seja melhor esperar. Ou fazer logo uma obra grande.'},
+    {id:'privado', t:'Sem acordo global, esperar é tentador, e uma obra grande resolve rápido. Mas os dois têm custo no meu balanço.'},
     {id:'indigena', t:'Ninguém precisa esperar o mundo inteiro para cuidar da própria costa. Mas decidam com a gente.'},
     {id:'cientista', t:'Policentricidade é isso: vários centros de decisão trabalhando juntos. E auditoria para conferir os números.'}
   ], pontosLimpa);
@@ -421,6 +430,7 @@ function pontosLimpa(){
   $('nb').onclick = function(){ propostas(); };
 }
 
+/* # escolha da proposta */
 function propostas(msg){
   fundo('mesa');
   var h = '<h2 class="titulo">Como proteger a costa?</h2><p class="sub">'+(msg||'Escolha a proposta do seu grupo. Depois a mesa vota: precisa de 3 dos 4.')+'</p><div class="cards">';
@@ -431,6 +441,7 @@ function propostas(msg){
   Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ escolha=b.dataset.k; fundo('mesa'); votar(); }; });
 }
 
+/* # votacao, precisa de 3 de 4 */
 function votar(){
   votos = {}; ORDEM.forEach(function(id){ votos[id] = id===papel ? 1 : G[id].voto[escolha]; });
   mostrarVotos();
@@ -457,6 +468,7 @@ function mostrarVotos(){
   }
 }
 
+/* # aplica efeitos e penalidade sem aval */
 function aprovar(){
   var p = PROP[escolha], ef = {}; Object.keys(p.ef).forEach(function(k){ef[k]=p.ef[k]});
   cap -= p.custo; pool();
@@ -470,6 +482,7 @@ function aprovar(){
   narra('<em>“'+msg+'”</em>', evento);
 }
 
+/* # evento depois do acordo */
 function evento(){
   var ef, tx;
   if(escolha==='A'){ ef={com:-1,eco:-1}; tx='A ressaca chegou antes do próximo acordo. Sem plano, a orla recuou e famílias saíram de casa.'; }
@@ -479,6 +492,7 @@ function evento(){
   cena('<em>“'+tx+'”</em>', [{id:papel, t:R.evento[escolha]}], fundoEmergencia);
 }
 
+/* # fundo de emergencia */
 function fundoEmergencia(){
   fundo('mesa');
   var eu = papel==='onu';
@@ -488,6 +502,7 @@ function fundoEmergencia(){
   Array.prototype.forEach.call(palco.querySelectorAll('button.card'), function(b){ b.onclick=function(){ var e={}; e[b.dataset.k]=1; mudar(e); setTimeout(resumo,900); }; });
 }
 
+/* # fim da rodada e estrelas */
 function resumo(){
   fundo('mesa');
   var min = Math.min(ind.nat,ind.eco,ind.com,ind.cli), soma = ind.nat+ind.eco+ind.com+ind.cli, perdeu = min<=0;
@@ -504,6 +519,7 @@ function resumo(){
   };
 }
 
+/* # precarrega imagens */
 (function precarregar(){
   var urls = [];
   Object.keys(FUNDOS).forEach(function(k){ urls.push(FUNDOS[k]); });
@@ -513,6 +529,7 @@ function resumo(){
 
 abertura();
 
+/* # glossario */
 (function(){
   var TERMOS = [["Adaptação", "Mudanças para reduzir o dano dos efeitos do clima que já estão acontecendo."], ["Perdas e danos", "Estragos causados pela crise climática que não deu para evitar, e o apoio para quem sofreu."], ["Área marinha protegida", "Trecho do mar onde a pesca é limitada ou proibida pra o peixe se recuperar. Exige fiscalização."], ["Arrasto", "Pesca com redes pesadas que raspam o fundo do mar e levam também espécies que ninguém queria pegar."], ["Auditoria", "Conferência independente dos números, pra ver se o que foi declarado bate com a realidade."], ["Aval comunitário", "Consentimento dos povos e comunidades do território. Sem ele, a comunidade reage e a proposta vira conflito."], ["Capital", "Dinheiro disponível pra colocar nos projetos. Cada proposta tem um custo em capital."], ["Defeso", "Período em que a pesca é proibida porque o peixe está se reproduzindo. Custa hoje e garante a safra de amanhã."], ["Estoque pesqueiro", "Quantidade de peixe disponível no mar. Se a pesca tira mais do que o estoque repõe, ele cai."], ["Fiscalização", "Controle feito por órgãos públicos pra garantir que as regras sejam cumpridas. Custa caro."], ["Fundo de Emergência", "Reserva do governo: depois de um evento ruim, recupera 1 ponto de um indicador."], ["Indicadores", "Natureza, Economia local, Comunidade e Clima. Se qualquer um chegar a zero, o barco afunda."], ["Licenciamento", "Autorização oficial pra um projeto funcionar. Precisa considerar o impacto ambiental e fechar na lei."], ["Manejo conjunto", "Regras de uso do território decididas junto com quem vive e trabalha nele."], ["Manguezal", "Floresta costeira de água salobra. Protege a costa da ressaca e é berçário de peixes."], ["Offshore", "Instalado no mar, longe da costa. Exemplo: parque eólico offshore."], ["Pesca artesanal", "Pesca em pequena escala, com barcos menores, feita por comunidades locais."], ["Pesca industrial", "Pesca em grande escala, com barcos e redes grandes. Rende muito e emprega pouco."], ["Policentricidade", "Vários centros de decisão, sem que nenhum tenha todo o poder."], ["Rastreabilidade", "Poder mostrar de onde o produto vem. Peixe com origem comprovada vale mais no mercado."], ["Série histórica", "Números de vários anos seguidos, usados pra enxergar tendências, como a queda do estoque."], ["Sobrepesca", "Tirar mais peixe do que o estoque consegue repor. A pesca cai nos anos seguintes."]];
   var NESTA = ["Adaptação", "Auditoria", "Aval comunitário", "Capital", "Fundo de Emergência", "Indicadores", "Manguezal", "Perdas e danos", "Policentricidade"];
@@ -549,7 +566,6 @@ abertura();
   var rotulo = btn.querySelector('.gl-txt'), mais = btn.querySelector('.gl-mais');
   var agora = [], ms = [];
 
-  // acha, em ordem de aparição, os termos desta rodada dentro de um texto
   function achar(txt){
     var tudo = [];
     NESTA.forEach(function(n){
@@ -566,7 +582,6 @@ abertura();
   }
   function unicos(lista){ var v = []; lista.forEach(function(m){ if(v.indexOf(m.nome) < 0) v.push(m.nome); }); return v; }
 
-  // atualiza o botão: o texto dele vira a palavra que está sendo dita
   function mostrar(v, modo){
     if(v.join('|') === agora.join('|')) return;
     agora = v;
@@ -581,7 +596,6 @@ abertura();
     btn.classList.remove('tem'); void btn.offsetWidth; btn.classList.add('tem');
     btn.setAttribute('aria-label', 'Glossário: ' + nome);
   }
-  // chamados pelo diálogo (digitação) e pelas telas
   window.glosFala = function(t){ ms = achar(t); mostrar([], 'fala'); };
   window.glosTick = function(n){ mostrar(unicos(ms.filter(function(m){ return m.fim <= n; })), 'fala'); };
   window.glosTela = function(){ ms = []; mostrar(unicos(achar($g('palco').textContent)), 'tela'); };
@@ -607,7 +621,6 @@ abertura();
   pan.addEventListener('keydown', function(e){ e.stopPropagation(); if(e.key === 'Escape') fechar(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && pan.classList.contains('aberto')) fechar(); });
 
-  // sincroniza com o que já está na tela (a abertura roda antes deste bloco)
   if(dg.ativo){ var l = rTxt.querySelector('.letras'); glosFala(dg.texto); glosTick(l ? l.textContent.length : 0); }
   else glosTela();
 })();
