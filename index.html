@@ -93,7 +93,7 @@
     position: absolute; inset: 0; z-index: 5;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw;
     background: radial-gradient(ellipse at center, rgba(251,244,227,.9) 0%, rgba(240,227,198,.82) 100%);
-    opacity: 0; pointer-events: none; transition: opacity 1s ease;
+    opacity: 0; pointer-events: none; transition: opacity .35s ease;
   }
   #titleScreen.visible { opacity: 1; }
   .titleKicker {
@@ -105,7 +105,7 @@
     font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 7.2cqw, 76px); line-height: 1;
     color: #fbf3e1; letter-spacing: .01em; text-align: center; padding: 0 4cqw;
     text-shadow: 0 2px 30px rgba(0,0,0,.45);
-    animation: titleIn 1.4s cubic-bezier(.2,.7,.2,1) both;
+    animation: titleIn .5s cubic-bezier(.2,.7,.2,1) both;
   }
   .titleMain img { display: block; width: min(46cqw, 520px); height: auto; }
   .titleSub {
@@ -420,6 +420,7 @@
   .svgi { width: 1em; height: 1em; display: block; flex: none; }
   #objectiveGrid .ic { color: var(--tinta); }
   #objectiveGrid .ic .svgi { width: 58%; height: 58%; }
+  #objectiveGrid .ic img { width: 82%; height: 82%; object-fit: contain; display: block; pointer-events: none; }
   .emo .svgi { width: 1em; height: 1em; }
 
 #objectiveBox::before,#objectiveBox::after{content:"";font-size:0;width:3.4cqw;height:3.4cqw;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c28a2a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022V8%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%225%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M5%2012H2a10%2010%200%200%200%2020%200h-3%22/%3E%3C/svg%3E");text-shadow:none;transform:none}
@@ -541,10 +542,10 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
       <div id="objectiveBox">
         <h2 id="objTitulo">Seu objetivo</h2>
         <div id="objectiveGrid">
-          <p><i class="ic" style="--c:#cfe8d8"><svg class="svgi" data-ic="ear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></i><span>Escute cada grupo da costa</span></p>
-          <p><i class="ic" style="--c:#fbe3a6"><svg class="svgi" data-ic="coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></i><span>Junte os recursos de todo mundo</span></p>
-          <p><i class="ic" style="--c:#f7c9c0"><svg class="svgi" data-ic="lifebuoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></i><span>Não deixe nenhum indicador da costa zerar</span></p>
-          <p><i class="ic" style="--c:#c9dff2"><svg class="svgi" data-ic="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></i><span>Decida junto: ninguém se salva sozinho</span></p>
+          <p><i class="ic" style="--c:#cfe8d8"><img src="assets/icon/icons_objetivos_orelha.svg" alt=""></i><span>Escute cada grupo da costa</span></p>
+          <p><i class="ic" style="--c:#fbe3a6"><img src="assets/icon/icons_objetivos_dinheiro.svg" alt=""></i><span>Junte os recursos de todo mundo</span></p>
+          <p><i class="ic" style="--c:#f7c9c0"><img src="assets/icon/icons_objetivos_zero.svg" alt=""></i><span>Não deixe nenhum indicador da costa zerar</span></p>
+          <p><i class="ic" style="--c:#c9dff2"><img src="assets/icon/icons_objetivos_pessoas.svg" alt=""></i><span>Decida junto: ninguém se salva sozinho</span></p>
         </div>
         <p id="perfil"></p>
       </div>
@@ -604,7 +605,7 @@ var PAPEIS = {
   },
   privado: {
     setor: 'Setor privado sustentável', rotulo: 'Setor privado',
-    nome: 'ISADORA NOGUEIRA', cargo: 'diretora de inovação',
+    nome: 'ISADORA AGUIAR', cargo: 'diretora de inovação',
     icone: 'assets/icon/icon_setor_privado.png',
     caixa: 'assets/caixa_dialogo/dialogo_setor_privado.jpeg',
     retrato: 'assets/personagens/setor_privado.png',
@@ -973,14 +974,14 @@ function mostrarTitulo() {
     playBtn.removeEventListener('click', sair);
     titleScreen.style.pointerEvents = 'none';
     titleScreen.classList.remove('visible');
-    setTimeout(function () { titleScreen.style.display = 'none'; seguir(); }, 1000);
+    setTimeout(function () { titleScreen.style.display = 'none'; seguir(); }, 350);
   }
   setTimeout(function () {
     titleScreen.classList.add('visible');
     titleScreen.style.pointerEvents = 'auto';
     playBtn.addEventListener('click', sair);
     playBtn.focus({ preventScroll: true });
-  }, 500);
+  }, 30);
 }
 
 startBtn.addEventListener('click', function () {
@@ -1003,7 +1004,7 @@ playBtn.addEventListener('click', function () {
   function tirar() { espera.classList.add('some'); setTimeout(function () { espera.remove(); }, 600); }
   try {
     var p = f.call(el, { navigationUI: 'hide' });
-    setTimeout(tirar, 4500);
+    setTimeout(tirar, 10000);
     if (p && p.then) p.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }).catch(tirar);
   } catch (e) { tirar(); }
 });
@@ -1026,6 +1027,7 @@ function irPara(url) {
 (function precarregar() {
   [CONFIG.fundos.titulo, CONFIG.fundos.sala].forEach(function (u) { new Image().src = u; });
   ORDEM.forEach(function (id) { new Image().src = PAPEIS[id].retrato; });
+  ['orelha', 'dinheiro', 'zero', 'pessoas'].forEach(function (n) { new Image().src = 'assets/icon/icons_objetivos_' + n + '.svg'; });
 })();
 
 fila = roteiroInicio();
