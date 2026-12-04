@@ -644,5 +644,93 @@ abertura();
   <div><b>Vire o celular</b><small>Nosso barco navega melhor com a tela deitada</small></div>
   <div class="mar" aria-hidden="true"></div>
 </div>
+<script>
+/* # tela cheia (botao de voltar + tela do zarpando) */
+(function () {
+  var ESPERA_MS = 10000;
+  function topDoc() { try { void top.document.body; return top.document; } catch (e) { return document; } }
+  function emTela() {
+    var t = topDoc();
+    return !!(t.fullscreenElement || t.webkitFullscreenElement || document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  var temApi = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+
+  /* # tela de carregamento "Zarpando" */
+  var st = document.createElement('style');
+  st.textContent =
+    '#zarpando{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:#ebdfc4;color:#1f5c58;font:700 clamp(22px,5vw,30px) Fraunces,Georgia,serif;transition:opacity .6s}' +
+    '#zarpando img{width:min(30vh,130px);border-radius:50%;box-shadow:0 0 0 5px #f7efdc,0 0 0 7px #d9a441;animation:zBoia 2.4s ease-in-out infinite}' +
+    '#zarpando small{font:500 clamp(13px,3vw,16px) Lora,Georgia,serif;color:#3a2417}' +
+    '#zarpando .zb{width:min(60vw,260px);height:8px;border-radius:9px;background:rgba(58,36,23,.18);overflow:hidden}' +
+    '#zarpando .zb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4a9a92,#2f7f79);transition:width ' + ESPERA_MS + 'ms linear}' +
+    '#zarpando.some{opacity:0;pointer-events:none}' +
+    '@keyframes zBoia{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}' +
+    '@keyframes zPulso{0%,100%{box-shadow:0 4px 10px -3px rgba(0,0,0,.5),0 0 0 0 rgba(217,164,65,.6)}50%{box-shadow:0 4px 10px -3px rgba(0,0,0,.5),0 0 0 7px rgba(217,164,65,0)}}' +
+    '@media (prefers-reduced-motion:reduce){#zarpando img,#btnTela{animation:none!important}}' +
+    '#btnTela{position:fixed;z-index:99990;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);min-width:34px;height:34px;padding:0;display:none;align-items:center;justify-content:center;gap:7px;border:2px solid rgba(217,164,65,.85);border-radius:999px;cursor:pointer;color:#3a2417;background:rgba(247,239,220,.92);box-shadow:0 4px 10px -3px rgba(0,0,0,.5);opacity:.85;font:700 13px Fraunces,Georgia,serif;white-space:nowrap}' +
+    '#btnTela:hover,#btnTela:focus-visible{opacity:1;outline:none;border-color:#d9a441}#btnTela:active{transform:translateX(-50%) scale(.94)}' +
+    '#btnTela svg{width:18px;height:18px;flex:none}#btnTela span{display:none}' +
+    '@media (hover:none) and (pointer:coarse){#btnTela.fora{display:flex;height:40px;padding:0 15px 0 11px;opacity:1;background:#f7efdc;animation:zPulso 1.8s ease-in-out infinite}#btnTela.fora span{display:inline}}' +
+    '@media (orientation:portrait) and (hover:none) and (pointer:coarse){#btnTela{display:none}}';
+  document.head.appendChild(st);
+
+  var ativo = null;
+  function fecharZarpando() {
+    var o = ativo; if (!o) return; ativo = null;
+    o.classList.add('some'); setTimeout(function () { o.remove(); }, 650);
+  }
+  function zarpando() {
+    if (ativo) return;
+    var o = document.createElement('div'); o.id = 'zarpando'; o.setAttribute('role', 'status');
+    o.innerHTML = '<img src="assets/logo/favicon.png" alt=""><div>Zarpando…</div><div class="zb"><i></i></div><small>Preparando a tela cheia</small>';
+    document.body.appendChild(o); ativo = o;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { var i = o.querySelector('.zb i'); if (i) i.style.width = '100%'; }); });
+    setTimeout(function () { if (ativo === o) fecharZarpando(); }, ESPERA_MS);
+  }
+
+  /* # entrar / sair: todo clique em "tela cheia" abre o zarpando na hora */
+  window.entrarTelaCheia = function () {
+    var t = topDoc(), el = t.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!f || emTela()) return;
+    zarpando();
+    try {
+      var p = f.call(el, { navigationUI: 'hide' });
+      if (p && p.then) p.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
+  };
+  window.sairTelaCheia = function () {
+    var t = topDoc(), f = t.exitFullscreen || t.webkitExitFullscreen;
+    try { if (f) f.call(t); } catch (e) {}
+  };
+
+  /* # botao */
+  var IC_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Tela cheia</span>';
+  var IC_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+  var btn = null;
+  function atualizar() {
+    if (!btn) return;
+    var d = emTela();
+    btn.innerHTML = d ? IC_OUT : IC_IN;
+    btn.className = d ? '' : 'fora';
+    btn.setAttribute('aria-label', d ? 'Sair da tela cheia' : 'Tela cheia');
+    btn.title = d ? 'Sair da tela cheia' : 'Tela cheia';
+  }
+  if (temApi && !document.getElementById('btnTela')) {
+    btn = document.createElement('button');
+    btn.id = 'btnTela'; btn.type = 'button';
+    btn.addEventListener('click', function (e) { e.stopPropagation(); emTela() ? window.sairTelaCheia() : window.entrarTelaCheia(); btn.blur(); });
+    btn.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    document.body.appendChild(btn);
+    atualizar();
+  }
+
+  function mudou() { atualizar(); if (emTela()) zarpando(); }
+  [document, topDoc()].forEach(function (d, i, a) {
+    if (i && d === a[0]) return;
+    d.addEventListener('fullscreenchange', mudou);
+    d.addEventListener('webkitfullscreenchange', mudou);
+  });
+})();
+</script>
 </body>
 </html>
