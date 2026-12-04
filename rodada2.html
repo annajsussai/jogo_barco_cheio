@@ -732,5 +732,47 @@ abertura();
   });
 })();
 </script>
+
+<!-- ajuste-ios -->
+<style>
+@media (hover:none) and (pointer:coarse){
+  #moldura{width:var(--fw, min(100%, calc(100dvh * 16 / 9)))!important;max-width:none!important}
+  #tela,#introScreen{aspect-ratio:var(--ar, 16/9)!important}
+}
+#dicaIos{margin-top:1cqw;max-width:60cqw;text-align:center;font:600 clamp(8px,1.2cqw,13px)/1.35 var(--ui);color:#3a2417}
+</style>
+<script>
+(function(){
+  var MAX_AR = 2.0; /* quanto o quadro pode ser mais largo que 16:9. Se algo cortar, baixe p/ 1.9 */
+  var toque = window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches;
+  if(!toque) return;
+  var root = document.documentElement;
+  function ajustar(){
+    var vv = window.visualViewport;
+    var w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
+    if(w < h) return; /* em pe aparece o aviso "vire o celular" */
+    var cs = getComputedStyle(document.body);
+    var aw = w - (parseFloat(cs.paddingLeft)||0) - (parseFloat(cs.paddingRight)||0);
+    var ah = h - (parseFloat(cs.paddingTop)||0) - (parseFloat(cs.paddingBottom)||0);
+    var ar = Math.min(Math.max(aw/ah, 16/9), MAX_AR);
+    root.style.setProperty('--ar', ar);
+    root.style.setProperty('--fw', Math.floor(Math.min(aw, ah*ar)) + 'px');
+  }
+  function tarde(){ ajustar(); setTimeout(ajustar, 250); setTimeout(ajustar, 700); }
+  addEventListener('resize', ajustar);
+  addEventListener('orientationchange', tarde);
+  if(window.visualViewport) visualViewport.addEventListener('resize', ajustar);
+  addEventListener('load', tarde);
+  ajustar();
+
+  /* Dica de tela cheia de verdade no iPhone (so na tela inicial) */
+  var ts = document.getElementById('titleScreen'), pb = document.getElementById('playBtn');
+  if(ts && pb && /iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone){
+    var d = document.createElement('div'); d.id = 'dicaIos';
+    d.textContent = 'Dica: toque em Compartilhar › Adicionar à Tela de Início e abra pelo ícone para jogar em tela cheia.';
+    pb.insertAdjacentElement('afterend', d);
+  }
+})();
+</script>
 </body>
 </html>
