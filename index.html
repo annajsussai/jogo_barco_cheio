@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16271f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/logo/favicon.png">
 <link rel="apple-touch-icon" href="assets/logo/favicon.png">
 <title>Introdução — Barco Cheio (COP 31 · Gestão Costeira)</title>
@@ -490,6 +491,7 @@ body{min-height:100vh;min-height:100dvh;padding-left:max(clamp(6px,2vw,28px),env
 
 /* ===== Celular: tela cheia, sem moldura nem fundo bege ===== */
 @media (hover:none) and (pointer:coarse){
+  html{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
   html,body{background:#16271f!important;overflow:hidden}
   body{position:fixed;inset:0;height:auto!important;min-height:0!important;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important}
@@ -1133,13 +1135,15 @@ seguir();
 </style>
 <script>
 (function(){
-  var MAX_AR = 2.0; /* quanto o quadro pode ser mais largo que 16:9. Se algo cortar, baixe p/ 1.9 */
+  var MAX_AR = 2.1; /* quanto o quadro pode ser mais largo que 16:9. Se algo cortar embaixo, volte para 2.0 */
   var toque = window.matchMedia && matchMedia('(hover:none) and (pointer:coarse)').matches;
   if(!toque) return;
   var root = document.documentElement;
   function ajustar(){
+    var w = innerWidth, h = innerHeight;
     var vv = window.visualViewport;
-    var w = vv ? vv.width : innerWidth, h = vv ? vv.height : innerHeight;
+    /* so confia no visualViewport quando nao ha zoom (scale ~ 1) */
+    if (vv && vv.scale <= 1.01) { w = Math.min(w, vv.width); h = Math.min(h, vv.height); }
     if(w < h) return; /* em pe aparece o aviso "vire o celular" */
     var cs = getComputedStyle(document.body);
     var aw = w - (parseFloat(cs.paddingLeft)||0) - (parseFloat(cs.paddingRight)||0);
