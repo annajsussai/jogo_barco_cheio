@@ -313,7 +313,7 @@ var CX = {
   indigena:{nome:'TEMÓ YARIPO',cargo:'liderança e porta-voz',caixa:'assets/caixa_dialogo/dialogo_indigena.jpeg'},
   onu:{nome:'HELENA LUND',cargo:'gestora pública da zona costeira',caixa:'assets/caixa_dialogo/dialogo_governo.jpeg'},
   cientista:{nome:'ARIEL DUARTE',cargo:'pesquisa oceânica',caixa:'assets/caixa_dialogo/dialogo_cientista.jpeg'},
-  privado:{nome:'ISADORA NOGUEIRA',cargo:'diretora de inovação',caixa:'assets/caixa_dialogo/dialogo_setor_privado.jpeg'}
+  privado:{nome:'ISADORA AGUIAR',cargo:'diretora de inovação',caixa:'assets/caixa_dialogo/dialogo_setor_privado.jpeg'}
 };
 function plain(s){ var d=document.createElement('div'); d.innerHTML=s; return d.textContent; }
 var rWrap=$('rWrap'), rCx=$('rCx'), rTxt=$('rTxt'), rNome=$('rNome'), rRet=$('rRet'), rAdv=$('rAdv');
@@ -493,11 +493,11 @@ function resumo(){
   var min = Math.min(ind.nat,ind.eco,ind.com,ind.cli), soma = ind.nat+ind.eco+ind.com+ind.cli, perdeu = min<=0;
   var est = perdeu ? 0 : min>=5 && soma>=24 ? 3 : min>=3 ? 2 : 1;
   var st = perdeu ? I('droplet',true) : [1,2,3].map(function(n){ return '<span class="'+(n<=est?'':'vazia')+'">'+I('star',true)+'</span>'; }).join('');
-  tela('<h2 class="titulo">'+(perdeu?'O barco furou':'Fim da jornada')+'</h2><div class="estrelas">'+st+'</div><div class="perg"><em>'+R.fim[est]+'</em><br>'+(perdeu?'Quer tentar de novo?<br>':'')+'<small>Você sabia? Na COP31, revisões técnicas apontaram 543 inconsistências em 16 relatórios nacionais sobre mercado de carbono.</small><br>'+I('coin')+' Capital que sobrou: <b>'+cap+'</b></div><button class="btn" id="nb">'+(perdeu?'Tentar de novo':'Jogar de novo')+'</button>');
+  tela('<h2 class="titulo">'+(perdeu?'O barco furou':'Fim da jornada')+'</h2><div class="estrelas">'+st+'</div><div class="perg"><em>'+R.fim[est]+'</em><br>'+(perdeu?'Quer tentar de novo?<br>':'')+'<small>Você sabia? Na COP31, revisões técnicas apontaram 543 inconsistências em 16 relatórios nacionais sobre mercado de carbono.</small><br>'+I('coin')+' Capital que sobrou: <b>'+cap+'</b></div><button class="btn" id="nb">'+(perdeu?'Tentar de novo':'Ver balanço final')+'</button>');
   $('nb').onclick = function(){
     if(!perdeu){
-      try { ['cop31_ind','cop31_cap','cop31_r1','cop31_r2','cop31_papel'].forEach(function(k){ sessionStorage.removeItem(k); }); } catch(e){}
-      window.top.location.href = 'index.html'; return;
+      try { sessionStorage.setItem('cop31_ind', JSON.stringify(ind)); sessionStorage.setItem('cop31_cap', cap); sessionStorage.setItem('cop31_r3', escolha); } catch(e){}
+      location.href = 'rodada4.html'; return;
     }
     ind = JSON.parse(JSON.stringify(IND0)); cap = CAP0; escolha = null; votos = {};
     $('pool').style.display = 'none'; abertura();
